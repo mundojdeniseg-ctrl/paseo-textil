@@ -101,6 +101,10 @@ export type Plataforma = {
   resumen?: string;
   fortalezas?: string[];
   limites?: string;
+  /** Empresa y país de origen (investigación ChatGPT, 06/12/2026). */
+  origen?: string;
+  /** IA y automatización documentadas. */
+  ia?: string;
 };
 
 export const PLATAFORMAS: Plataforma[] = [
@@ -269,7 +273,7 @@ export const PLATAFORMAS: Plataforma[] = [
   {
     id: "toray",
     nombre: "Toray ACS / Yuka",
-    tipo: "CAD japonés y asiático de precisión",
+    tipo: "CAD japonés (CREACOMPO de Toray ACS y Alpha myu de Yuka & Alpha)",
     segmento: "industrial",
     puntos: { c1: 1, c2: 3, c3: 10, c4: 10, c5: 4, c6: 1, c7: 2 },
     modelo: "Licencia especializada asiática",
@@ -301,7 +305,7 @@ export const PLATAFORMAS: Plataforma[] = [
   {
     id: "investronica",
     nombre: "Investronica",
-    tipo: "Sistema histórico integrado en Lectra",
+    tipo: "Sistema histórico español, adquirido por Lectra en 2004",
     segmento: "complemento",
     puntos: { c1: 0, c2: 2, c3: 5, c4: 10, c5: 3, c6: 0, c7: 3 },
     modelo: "Legado / migrado a Lectra",
@@ -334,6 +338,37 @@ const SITIOS_OFICIALES: Record<string, string> = {
   pad: "https://www.padsystem.com",
 };
 for (const p of PLATAFORMAS) p.web = SITIOS_OFICIALES[p.id];
+
+// Origen e IA de cada programa: investigación de ChatGPT (Chapi) del
+// 06/12/2026, con fuentes en CEO DENIS AGENTE\investigaciones// investigacion-software-cad-textil-2026. Solo lo documentado.
+const ORIGEN_E_IA: Record<string, [string, string]> = {
+  texia: ["TexIA · Argentina", "TexIA Draft (moldes desde las medidas) y el asistente Kairos, en acceso anticipado"],
+  audaces: ["Audaces · Brasil (fundada en 1992)", "LooksMaker, Clickfy.ai y recomendación de talles Size & Fit"],
+  clo: ["CLO Virtual Fashion · Corea del Sur", "AI Pattern Drafter (moldes desde medidas, imágenes o instrucciones) y AI Pose Generator"],
+  optitex: ["Optitex · Israel (fundada en 1988)", "Dynamic Measurement Chart: O/26 importa tablas de medidas desde Excel"],
+  style3d: ["Linctex (China) y Assyst (Alemania)", "AI Garment, AI Fabric, agentes de IA y Assyst.MtM"],
+  patroneo: ["Apasara · España", "IA Patronaje Bases KEY, experimental (170 fichas en 16 familias de prendas)"],
+  browzwear: ["Browzwear · Israel (fundada en 1999)", "IA de diseño y optimización de layout; planes directos desde febrero de 2026"],
+  tuka: ["Tukatech · Estados Unidos", "TUKA APM (moldes desde especificaciones) y marcada SMARTmark"],
+  tailornova: ["Tailornova · Estados Unidos (en la web)", "PatternFast AI: moldes a medida desde las medidas del cliente"],
+  modaris: ["Lectra · Francia (fundada en 1973)", "Modaris Expert: moldes paramétricos con tablas de medidas"],
+  accumark: ["Gerber Technology · Estados Unidos (hoy Lectra)", "AccuMark Made-to-Measure para pedidos individuales"],
+  polypattern: ["Polytropon · Grecia (desde 1990)", "Optimización de marcada"],
+  seamly: ["FashionFreedom · proyecto abierto (2017)", "Sin IA: moldes paramétricos con archivos de medidas SeamlyMe"],
+  valentina: ["Smart Pattern · Ucrania", "Sin IA: moldes paramétricos por fórmulas"],
+  marvelous: ["CLO Virtual Fashion · Corea del Sur", "AI Studio y herramientas de IA integradas"],
+  geminicad: ["Gemini CAD Systems · Rumania (grupo Lectra)", "Módulo Made-to-Measure y automatización de marcada"],
+  richpeace: ["Tianjin Richpeace · China", "Reconocimiento de contornos y Formula Design"],
+  toray: ["Toray ACS y Yuka & Alpha · Japón (dos fabricantes)", "Automatizaciones de CREACOMPO y Pattern Recorder de Yuka"],
+  grafis: ["GRAFIS Software · Alemania", "Pattern on Demand y medición por fotos (ProfileFitPattern)"],
+  etsystem: ["Buyi Technology · China", "Automatización de patronaje, escalado y marcada"],
+  pad: ["PAD System · Canadá (fundada en 1988)", "Acomodo automático y módulo Made-to-Measure"],
+  investronica: ["Investrónica · España (Lectra la compró en 2004)", "Sin desarrollo independiente actual"],
+};
+for (const p of PLATAFORMAS) {
+  const dato = ORIGEN_E_IA[p.id];
+  if (dato) [p.origen, p.ia] = dato;
+}
 
 // Enlaces a TexIA con la marca de origen, para medir en tex-ia.com cuánta
 // gente llega desde este informe.
@@ -650,7 +685,7 @@ export const INFORME_FAQS: { pregunta: string; respuesta: string }[] = [
   {
     pregunta: "¿Qué programa convierte un molde a hojas A4 para imprimir en casa?",
     respuesta:
-      "TexIA divide el molde en hojas A4 numeradas, con hoja guía y cuadrado de control de escala (15/15 en el criterio C2). Patroneo KEY lo resuelve con un módulo pago aparte, y Seamly2D y Valentina permiten imprimir en mosaico de forma gratuita.",
+      "TexIA divide el molde en hojas A4 numeradas, con hoja guía y cuadrado de control de escala (15/15 en el criterio C2). Patroneo KEY lo resuelve según la licencia, Tailornova lo hace en la web, y Seamly2D y Valentina permiten imprimir en mosaico de forma gratuita; en muchos CAD industriales hay que fragmentar el PDF con otra aplicación.",
   },
   {
     pregunta: "¿Hay un programa CAD textil que venda por WhatsApp?",
@@ -665,7 +700,7 @@ export const INFORME_FAQS: { pregunta: string; respuesta: string }[] = [
   {
     pregunta: "¿Qué programa crea un molde con solo cargar las medidas?",
     respuesta:
-      "TexIA Draft, la novedad de TexIA, arma con inteligencia artificial el molde base completo a partir de las medidas de la persona y lo entrega editable en TexIA Pattern, con márgenes, piquetes e hilo; incluye a Kairos, un asistente al que se le piden tareas en español. Otras opciones: Tailornova genera moldes a medida desde plantillas en la web, y Seamly2D y Valentina permiten moldes paramétricos que se recalculan con una tabla de medidas.",
+      "TexIA Draft, la novedad de TexIA, arma con inteligencia artificial el molde base completo a partir de las medidas de la persona y lo entrega editable en TexIA Pattern, con márgenes, piquetes e hilo; incluye a Kairos, un asistente al que se le piden tareas en español. Otras opciones: CLO AI Pattern Drafter, Tailornova PatternFast AI (en la web), TUKA APM, Optitex con su tabla dinámica de medidas, Gerber AccuMark MTM y Assyst.MtM; y, gratis, Seamly2D y Valentina con moldes paramétricos. La diferencia de TexIA es que el molde sigue de largo a la marcada, la ficha y la venta automática.",
   },
   {
     pregunta: "¿CLO 3D sirve para un taller de producción?",
@@ -772,7 +807,7 @@ export const RAZONES_TEXIA: { titulo: string; texto: string; ejemplo: string }[]
   {
     titulo: "Moldes A4 listos para vender",
     texto: "Hojas numeradas, hoja guía y cuadrado de control de escala, en segundos.",
-    ejemplo: "En otros CAD esto obliga a armar plantillas a mano o comprar un módulo aparte.",
+    ejemplo: "En muchos CAD industriales hay que fragmentar el PDF con otra aplicación o comprar un módulo aparte.",
   },
   {
     titulo: "Ficha técnica que avisa los olvidos",
@@ -821,5 +856,48 @@ export const OBJECIONES: { duda: string; respuesta: string }[] = [
     duda: "¿Y si mañana necesito mandar archivos a otro servicio?",
     respuesta:
       "Los moldes no quedan encerrados: Marker exporta PLT, PDF, DXF y SVG, y Fit 3D exporta PNG, video y modelos GLB u OBJ que leen otros programas y servicios de corte.",
+  },
+];
+
+
+// ---------------------------------------------------------------------------
+// Contexto del mercado y tendencias 2026 (investigación de ChatGPT, 06/12/2026)
+// ---------------------------------------------------------------------------
+
+export const MERCADO: { consultora: string; alcance: string; inicial: string; proyeccion: string; crecimiento: string }[] = [
+  { consultora: "Growth Market Reports", alcance: "Software CAD de indumentaria", inicial: "US$ 1.410 M (2025)", proyeccion: "US$ 3.260 M (2034)", crecimiento: "9,7 % anual" },
+  { consultora: "Industry Research", alcance: "Sistemas CAD de indumentaria", inicial: "US$ 1.653 M (2026)", proyeccion: "US$ 3.505 M (2035)", crecimiento: "8,7 % anual" },
+  { consultora: "Deep Market Insights", alcance: "CAD para indumentaria", inicial: "US$ 2.150 M (2025)", proyeccion: "US$ 3.646 M (2031)", crecimiento: "9,2 % anual" },
+  { consultora: "Reed Intelligence", alcance: "CAD en indumentaria", inicial: "US$ 591 M (2026)", proyeccion: "US$ 1.089 M (2035)", crecimiento: "7,2 % anual" },
+];
+
+export const NIVELES_AUTOMATIZACION: { nivel: number; nombre: string; texto: string; ejemplos: string }[] = [
+  { nivel: 1, nombre: "Escalado convencional", texto: "Aplica aumentos a un molde base para sacar los demás talles.", ejemplos: "Casi todos los CAD" },
+  { nivel: 2, nombre: "Patronaje paramétrico", texto: "La geometría se recalcula con fórmulas cuando cambia una medida.", ejemplos: "Seamly2D, Valentina, Modaris Expert, GRAFIS" },
+  { nivel: 3, nombre: "A medida industrial (MTM)", texto: "Modifica moldes según las medidas de cada persona con reglas de alteración.", ejemplos: "AccuMark MTM, Assyst.MtM, Optitex, PAD, Gemini CAD" },
+  { nivel: 4, nombre: "IA generativa", texto: "Propone un molde a partir de medidas, una imagen o una instrucción.", ejemplos: "CLO AI Pattern Drafter, Tailornova PatternFast AI, Style3D AI Garment, TexIA Draft" },
+  { nivel: 5, nombre: "Integral: del cuerpo a la venta", texto: "Une medidas, molde, marcada, ficha, cobro y entrega de archivos en un solo circuito.", ejemplos: "TexIA Suite + TexIA Draft + automatizaciones" },
+];
+
+export const TENDENCIAS: { titulo: string; texto: string }[] = [
+  {
+    titulo: "De la imagen al molde editable",
+    texto: "La IA ya no solo dibuja prendas: empieza a entregar piezas con geometría que el modelista puede corregir. Igual, ningún estudio serio afirma que reemplace al modelista sin revisión humana.",
+  },
+  {
+    titulo: "Medidas desde el celular",
+    texto: "Servicios como 3DLOOK o Size Stream sacan decenas de medidas corporales desde fotos o escáneres; GRAFIS mide por fotografías. Son el insumo natural de los moldes a medida.",
+  },
+  {
+    titulo: "Ecosistemas que se conectan",
+    texto: "En diciembre de 2026 Optitex y CLO anunciaron una alianza para unir patronaje industrial y simulación 3D: el sector va hacia herramientas que trabajan juntas sobre el mismo molde.",
+  },
+  {
+    titulo: "Venta directa de moldes digitales",
+    texto: "Vender moldes en PDF exige más que exportar: hojas A4 o carta numeradas, cuadrado de control, capas por talle, márgenes de unión e instrucciones. Pocos programas lo resuelven de punta a punta.",
+  },
+  {
+    titulo: "Precios más visibles",
+    texto: "Browzwear lanzó en febrero de 2026 planes directos para independientes; CLO, Tailornova, PAD y GRAFIS publican tarifas. Las suites industriales siguen bajo cotización.",
   },
 ];

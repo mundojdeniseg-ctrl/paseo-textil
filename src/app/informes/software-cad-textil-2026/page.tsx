@@ -18,6 +18,7 @@ import { TexiaExplorer } from "@/components/informe-cad/texia-explorer";
 import { RankingExplorer } from "@/components/informe-cad/ranking-explorer";
 import { RadarComparator } from "@/components/informe-cad/radar-comparator";
 import { ProfileGuide } from "@/components/informe-cad/profile-guide";
+import { MercadoTendencias } from "@/components/informe-cad/mercado-tendencias";
 import {
   AccesosTexia,
   BandaTexia,
@@ -44,6 +45,7 @@ const NAV = [
   { href: "#draft", texto: "Nuevo: TexIA Draft" },
   { href: "#por-que-texia", texto: "8 razones" },
   { href: "#rubrica", texto: "Rúbrica" },
+  { href: "#mercado", texto: "Mercado y tendencias" },
   { href: "#ranking", texto: "Ranking (22)" },
   { href: "#radar", texto: "Comparador radar" },
   { href: "#perfiles", texto: "Guía por perfil" },
@@ -298,6 +300,19 @@ export default function InformeCadPage() {
               <p className="font-bold text-foreground">Total: 100 puntos</p>
               <p className="mt-1 text-xs">20 + 15 + 20 + 15 + 10 + 10 + 10. Los precios se informan aparte y no suman puntos.</p>
             </div>
+          </div>
+        </section>
+
+        {/* Mercado y tendencias */}
+        <section id="mercado" className="scroll-mt-32 pt-16">
+          <Encabezado volanta="Contexto 2026" titulo="El mercado del CAD textil y hacia dónde va">
+            <p>
+              Cuánto mueve el software de moldería en el mundo, qué significa de verdad «molde con IA» y las cinco
+              tendencias que marcan 2026.
+            </p>
+          </Encabezado>
+          <div className="mt-6">
+            <MercadoTendencias />
           </div>
         </section>
 

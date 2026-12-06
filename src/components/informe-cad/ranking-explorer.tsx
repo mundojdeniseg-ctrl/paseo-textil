@@ -229,6 +229,23 @@ function FichaPlataforma({ p }: { p: Plataforma }) {
 
       {p.resumen && <p className="mt-3 text-sm">{p.resumen}</p>}
 
+      {(p.origen || p.ia) && (
+        <dl className="mt-3 grid gap-1 rounded-xl bg-muted/50 p-3 text-xs">
+          {p.origen && (
+            <div>
+              <dt className="inline font-semibold">Origen: </dt>
+              <dd className="inline text-muted-foreground">{p.origen}</dd>
+            </div>
+          )}
+          {p.ia && (
+            <div>
+              <dt className="inline font-semibold">IA y automatización: </dt>
+              <dd className="inline text-muted-foreground">{p.ia}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+
       {esTexia ? (
         <div className="mt-3 flex flex-wrap gap-2">
           <a
