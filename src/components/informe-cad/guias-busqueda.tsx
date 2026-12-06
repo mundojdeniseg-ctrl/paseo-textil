@@ -1,3 +1,4 @@
+import { EnlacesMarca } from "@/components/informe-cad/enlaces-marca";
 import { CLO_VS_OPTITEX, GRATIS, PRECIOS_PUBLICADOS, TIZADO_ESCALADO } from "@/lib/content/informe-cad-2026";
 
 const TABLA = "w-full text-sm";
@@ -17,6 +18,7 @@ export function ProgramasGratis() {
           <p className="mt-2 text-sm text-muted-foreground">
             <strong className="text-foreground">Límite:</strong> {g.limite}
           </p>
+          <EnlacesMarca ids={[g.id]} contenido="gratis" className="mt-3" />
         </article>
       ))}
     </div>
@@ -40,6 +42,7 @@ export function TablaTizadoEscalado() {
             <tr key={f.programa} className={`border-t border-border ${f.programa === "TexIA Suite" ? "bg-accent/40" : ""}`}>
               <th scope="row" className="px-3 py-2 text-left font-bold">
                 {f.programa}
+                <EnlacesMarca ids={f.ids} contenido="tizado" className="mt-1 font-normal" />
               </th>
               <td className="px-3 py-2">{f.tizado}</td>
               <td className="px-3 py-2">{f.escalado}</td>
@@ -59,8 +62,12 @@ export function CloVsOptitex() {
         <thead className={CABECERA}>
           <tr>
             <th className="px-3 py-2 text-left">Aspecto</th>
-            <th className="px-3 py-2 text-left">CLO 3D</th>
-            <th className="px-3 py-2 text-left">Optitex</th>
+            <th className="px-3 py-2 text-left">
+              CLO 3D <EnlacesMarca ids={["clo"]} contenido="clo-vs-optitex" className="mt-1 font-normal" />
+            </th>
+            <th className="px-3 py-2 text-left">
+              Optitex <EnlacesMarca ids={["optitex"]} contenido="clo-vs-optitex" className="mt-1 font-normal" />
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -96,6 +103,7 @@ export function TablaPrecios() {
             <tr key={f.programa} className={`border-t border-border ${f.programa === "TexIA Suite" ? "bg-accent/40" : ""}`}>
               <th scope="row" className="px-3 py-2 text-left font-bold">
                 {f.programa}
+                <EnlacesMarca ids={f.ids} contenido="precios" className="mt-1 font-normal" />
               </th>
               <td className="px-3 py-2 tabular-nums">{f.precio}</td>
               <td className="px-3 py-2 text-muted-foreground">{f.condicion}</td>

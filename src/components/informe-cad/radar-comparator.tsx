@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CRITERIOS, PLATAFORMAS, puestoDe, totalDe } from "@/lib/content/informe-cad-2026";
+import { EnlacesMarca } from "@/components/informe-cad/enlaces-marca";
 
 const SERIES = [
   { etiqueta: "Programa A", color: "oklch(0.52 0.1 75)", relleno: "oklch(0.52 0.1 75 / 0.18)", inicial: "texia" },
@@ -113,6 +114,7 @@ export function RadarComparator() {
               <p className="mt-2 text-xs">
                 <span className="font-semibold">Modelo:</span> {p.modelo}
               </p>
+              <EnlacesMarca ids={[p.id]} contenido="radar" className="mt-2" />
             </div>
           ))}
 

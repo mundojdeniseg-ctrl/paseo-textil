@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { PERFILES } from "@/lib/content/informe-cad-2026";
+import { EnlacesMarca } from "@/components/informe-cad/enlaces-marca";
 
 export function ProfileGuide() {
   const [id, setId] = useState(PERFILES[0].id);
@@ -39,10 +40,12 @@ export function ProfileGuide() {
           <div className="mt-3 rounded-2xl border border-primary/40 bg-accent/50 p-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">Primera opción recomendada</p>
             <p className="font-bold">{perfil.primera}</p>
+            <EnlacesMarca ids={perfil.idsPrimera} contenido="perfil" className="mt-2" />
           </div>
           <div className="mt-2 rounded-2xl border border-border bg-background p-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Alternativa</p>
             <p className="font-bold">{perfil.alternativa}</p>
+            <EnlacesMarca ids={perfil.idsAlternativa} contenido="perfil" className="mt-2" />
           </div>
         </div>
         <div className="rounded-2xl bg-muted/60 p-4">

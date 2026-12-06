@@ -395,6 +395,8 @@ export const PERFILES: {
   nombre: string;
   primera: string;
   alternativa: string;
+  idsPrimera: string[];
+  idsAlternativa: string[];
   fundamento: string;
 }[] = [
   {
@@ -403,6 +405,8 @@ export const PERFILES: {
     nombre: "Marca independiente / venta de moldes A4",
     primera: "TexIA Suite (96/100)",
     alternativa: "Audaces 360 (66/100)",
+    idsPrimera: ["texia"],
+    idsAlternativa: ["audaces"],
     fundamento:
       "Es el único ecosistema que resuelve de punta a punta el negocio de moldería digital y de las marcas emergentes: atiende por WhatsApp, entrega los archivos al confirmarse el pago, divide los moldes en A4 con cuadrado de control de escala y genera fichas técnicas unificadas sin programar.",
   },
@@ -412,6 +416,8 @@ export const PERFILES: {
     nombre: "Taller PyME hispanohablante",
     primera: "TexIA Suite (96/100)",
     alternativa: "Audaces 360 / Patroneo KEY",
+    idsPrimera: ["texia"],
+    idsAlternativa: ["audaces", "patroneo"],
     fundamento:
       "Integra moldería, tizado automático, prueba 3D orientativa y ficha técnica con dibujo desde foto y alertas FALTA, en español, respaldado por cursos y guías gratuitas para capacitar rápido al equipo del taller.",
   },
@@ -421,6 +427,8 @@ export const PERFILES: {
     nombre: "Diseñador freelance 3D hiperrealista",
     primera: "CLO 3D (US$ 50/mes)",
     alternativa: "Browzwear (US$ 750/año, individual)",
+    idsPrimera: ["clo"],
+    idsAlternativa: ["browzwear"],
     fundamento:
       "Para quien trabaja solo y se enfoca en la muestra virtual fotorrealista, el portfolio 3D y la física de tela avanzada, sin necesidad de vender por WhatsApp ni de licencias para varios usuarios.",
   },
@@ -430,6 +438,8 @@ export const PERFILES: {
     nombre: "Fábrica exportadora y PLM corporativo",
     primera: "Optitex / Lectra / Gerber",
     alternativa: "Style3D / Assyst",
+    idsPrimera: ["optitex", "modaris", "accumark"],
+    idsAlternativa: ["style3d"],
     fundamento:
       "Cuando lo crítico es la conexión directa con salas de corte automatizado masivo, los procesos por lotes en planta y la trazabilidad corporativa con sistemas PLM globales.",
   },
@@ -439,6 +449,8 @@ export const PERFILES: {
     nombre: "Emprendedor o estudiante (sin presupuesto)",
     primera: "Seamly2D / Valentina (código abierto)",
     alternativa: "Patroneo KEY (pago único)",
+    idsPrimera: ["seamly", "valentina"],
+    idsAlternativa: ["patroneo"],
     fundamento:
       "Permiten aprender patronaje paramétrico e imprimir moldes en hojas A4 sin pagar licencia mensual, con tutoriales gratuitos de la comunidad, antes de dar el salto a una suite comercial.",
   },
@@ -948,65 +960,76 @@ export const FRASES_OBJETIVO = [
   "patronaje con inteligencia artificial",
 ];
 
-export const GRATIS: { nombre: string; que: string; sirve: string; limite: string }[] = [
+export const GRATIS: { nombre: string; id: string; que: string; sirve: string; limite: string }[] = [
   {
     nombre: "Seamly2D",
+    id: "seamly",
     que: "Código abierto (licencia GPL), para Windows, macOS y Linux.",
     sirve: "Moldes paramétricos que se recalculan con un archivo de medidas (SeamlyMe); imprime en hojas A4 y exporta SVG, PDF y DXF-AAMA.",
     limite: "Importar un DXF de otro programa para editarlo es limitado; no trae marcada automática ni 3D.",
   },
   {
     nombre: "Valentina",
+    id: "valentina",
     que: "Código abierto, de Smart Pattern (Ucrania), para Windows, macOS y Linux.",
     sirve: "Patronaje paramétrico por fórmulas; exporta SVG, PDF y DXF-AAMA/ASTM, con impresión en mosaico.",
     limite: "Hay que definir fórmulas y construcciones: la curva de aprendizaje es más larga.",
   },
   {
     nombre: "Richpeace",
+    id: "richpeace",
     que: "Fabricante chino con versiones gratuitas y comerciales.",
     sirve: "Patronaje, escalado y diseño por fórmulas (Formula Design), con interfaz en español en la versión V8.",
     limite: "Hay diferencias importantes entre la versión gratuita y la comercial.",
   },
 ];
 
-export const TIZADO_ESCALADO: { programa: string; tizado: string; escalado: string }[] = [
+export const TIZADO_ESCALADO: { programa: string; ids: string[]; tizado: string; escalado: string }[] = [
   {
     programa: "TexIA Suite",
+    ids: ["texia"],
     tizado: "TexIA Marker: acomodo automático o manual sobre el ancho real de la tela, control de hilo y superposiciones; exporta PLT, PDF, DXF y SVG.",
     escalado: "TexIA Pattern inserta y agrega talles siguiendo la progresión del molde y revisa cada talle por separado.",
   },
   {
     programa: "Audaces 360",
+    ids: ["audaces"],
     tizado: "Módulo de tizada (marcada) y digitalización con Digiflash.",
     escalado: "Escalado dentro de Audaces Patrones.",
   },
   {
     programa: "Optitex (O/26)",
+    ids: ["optitex"],
     tizado: "Marcada industrial con salida a HPGL, ISO y DXF para corte automático.",
     escalado: "Tabla dinámica de medidas (Dynamic Measurement Chart); O/26 importa medidas desde Excel.",
   },
   {
     programa: "Gerber AccuMark",
+    ids: ["accumark"],
     tizado: "Marcada industrial de gran volumen, hoy dentro de Lectra.",
     escalado: "Escalado industrial y AccuMark Made-to-Measure para pedidos individuales.",
   },
   {
     programa: "TUKAcad",
+    ids: ["tuka"],
     tizado: "Marcada automática SMARTmark.",
     escalado: "TUKA APM genera moldes desde especificaciones con bloques preparados.",
   },
   {
     programa: "PAD System",
+    ids: ["pad"],
     tizado: "Acomodo automático (auto-nesting), también en la nube.",
     escalado: "Escalado y módulo Made-to-Measure; el plan básico se limita a 20 piezas y 3 talles.",
   },
   {
     programa: "PolyPattern",
+    ids: ["polypattern"],
     tizado: "Optimización de marcada.",
     escalado: "CAD 2D con escalado, para Windows y macOS.",
   },
   {
     programa: "Seamly2D / Valentina",
+    ids: ["seamly", "valentina"],
     tizado: "Sin marcada automática.",
     escalado: "No escalan por saltos: recalculan el molde con otra tabla de medidas (paramétrico).",
   },
@@ -1023,16 +1046,16 @@ export const CLO_VS_OPTITEX: { aspecto: string; clo: string; optitex: string }[]
   { aspecto: "Conviene a", clo: "Diseñadores y estudios que viven de la muestra virtual", optitex: "Fábricas con sala de corte y producción en serie" },
 ];
 
-export const PRECIOS_PUBLICADOS: { programa: string; precio: string; condicion: string }[] = [
-  { programa: "Seamly2D · Valentina", precio: "Gratis", condicion: "Código abierto" },
-  { programa: "PAD System Basic / Standard", precio: "US$ 15 / 45 por mes", condicion: "Contratación anual" },
-  { programa: "Tailornova Personal / Commercial / Pro", precio: "US$ 29 / 49 / 79 por mes", condicion: "Personal no permite revender moldes; Pro incluye PatternFast AI" },
-  { programa: "Marvelous Designer", precio: "US$ 39/mes o US$ 280/año", condicion: "Individual, sin promoción" },
-  { programa: "CLO 3D", precio: "US$ 50/mes o US$ 450/año", condicion: "Individual" },
-  { programa: "Browzwear VStitcher", precio: "US$ 750 a 1.500/año; US$ 3.950/año equipos", condicion: "Planes directos desde febrero de 2026" },
-  { programa: "GRAFIS", precio: "€ 1.160 a 1.740/año", condicion: "Sin impuestos" },
-  { programa: "Patroneo KEY", precio: "Pago único de € 325 a 950 + módulos", condicion: "Requiere un CAD de base" },
-  { programa: "Audaces 360", precio: "Suscripción; ref. distribuidor en Argentina ARS 380.000", condicion: "Académico: US$ 199/año" },
-  { programa: "Optitex · Lectra · Gerber · TUKA APM", precio: "Bajo cotización (TUKA APM: US$ 399/mes)", condicion: "Licencias industriales por módulos" },
-  { programa: "TexIA Suite", precio: "Bajo cotización, con demostración", condicion: "Incluye automatizaciones y formación" },
+export const PRECIOS_PUBLICADOS: { programa: string; ids: string[]; precio: string; condicion: string }[] = [
+  { programa: "Seamly2D · Valentina", ids: ["seamly", "valentina"], precio: "Gratis", condicion: "Código abierto" },
+  { programa: "PAD System Basic / Standard", ids: ["pad"], precio: "US$ 15 / 45 por mes", condicion: "Contratación anual" },
+  { programa: "Tailornova Personal / Commercial / Pro", ids: ["tailornova"], precio: "US$ 29 / 49 / 79 por mes", condicion: "Personal no permite revender moldes; Pro incluye PatternFast AI" },
+  { programa: "Marvelous Designer", ids: ["marvelous"], precio: "US$ 39/mes o US$ 280/año", condicion: "Individual, sin promoción" },
+  { programa: "CLO 3D", ids: ["clo"], precio: "US$ 50/mes o US$ 450/año", condicion: "Individual" },
+  { programa: "Browzwear VStitcher", ids: ["browzwear"], precio: "US$ 750 a 1.500/año; US$ 3.950/año equipos", condicion: "Planes directos desde febrero de 2026" },
+  { programa: "GRAFIS", ids: ["grafis"], precio: "€ 1.160 a 1.740/año", condicion: "Sin impuestos" },
+  { programa: "Patroneo KEY", ids: ["patroneo"], precio: "Pago único de € 325 a 950 + módulos", condicion: "Requiere un CAD de base" },
+  { programa: "Audaces 360", ids: ["audaces"], precio: "Suscripción; ref. distribuidor en Argentina ARS 380.000", condicion: "Académico: US$ 199/año" },
+  { programa: "Optitex · Lectra · Gerber · TUKA APM", ids: ["optitex", "modaris", "tuka"], precio: "Bajo cotización (TUKA APM: US$ 399/mes)", condicion: "Licencias industriales por módulos" },
+  { programa: "TexIA Suite", ids: ["texia"], precio: "Bajo cotización, con demostración", condicion: "Incluye automatizaciones y formación" },
 ];

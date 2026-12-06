@@ -23,6 +23,7 @@ import { ProfileGuide } from "@/components/informe-cad/profile-guide";
 import { MercadoTendencias } from "@/components/informe-cad/mercado-tendencias";
 import { CloVsOptitex, ProgramasGratis, TablaPrecios, TablaTizadoEscalado } from "@/components/informe-cad/guias-busqueda";
 import { Directorio } from "@/components/informe-cad/directorio";
+import { EnlacesMarca } from "@/components/informe-cad/enlaces-marca";
 import {
   AccesosTexia,
   BandaTexia,
@@ -177,6 +178,7 @@ export default function InformeCadPage() {
                 <p className="mt-1 text-xs text-muted-foreground">
                   Único ecosistema con automatización de WhatsApp, entrega al cobrar, A4 con control y flujo unificado.
                 </p>
+                <EnlacesMarca ids={["texia"]} contenido="podio" className="mt-2" />
               </div>
               <div className="rounded-2xl border border-border bg-background p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Puesto #2 regional</p>
@@ -185,6 +187,7 @@ export default function InformeCadPage() {
                 <p className="mt-1 text-xs text-muted-foreground">
                   Referente CAD/CAM en Latinoamérica, con asistente Audaces Sofia y exportación A4/A3.
                 </p>
+                <EnlacesMarca ids={["audaces"]} contenido="podio" className="mt-2" />
               </div>
               <div className="rounded-2xl border border-border bg-background p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Puesto #3 simulación 3D</p>
@@ -193,6 +196,7 @@ export default function InformeCadPage() {
                 <p className="mt-1 text-xs text-muted-foreground">
                   Máxima fidelidad visual y física textil 3D, sin automatización comercial ni plan PyME barato.
                 </p>
+                <EnlacesMarca ids={["clo"]} contenido="podio" className="mt-2" />
               </div>
               <div className="rounded-2xl border border-border bg-background p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Alcance del estudio</p>
