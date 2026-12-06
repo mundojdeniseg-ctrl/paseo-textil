@@ -313,8 +313,8 @@ export const PLATAFORMAS: Plataforma[] = [
 ];
 
 // Sitios oficiales, comprobados uno por uno el 06/12/2026. Gerber pertenece a
-// Lectra desde 2021 (gerbertechnology.com redirige a lectra.com). PolyPattern e
-// Investronica no tienen un sitio propio que responda: quedan sin enlace.
+// Lectra desde 2021 (gerbertechnology.com redirige a lectra.com).
+// Investronica hoy es parte de Lectra (enlace a lectra.com); PolyPattern es de Polytropon.
 const SITIOS_OFICIALES: Record<string, string> = {
   texia: "https://tex-ia.com",
   audaces: "https://audaces.com",
@@ -336,6 +336,8 @@ const SITIOS_OFICIALES: Record<string, string> = {
   grafis: "https://www.grafis.de",
   etsystem: "https://www.etsystem.cn",
   pad: "https://www.padsystem.com",
+  polypattern: "https://www.polytropon.com",
+  investronica: "https://www.lectra.com",
 };
 for (const p of PLATAFORMAS) p.web = SITIOS_OFICIALES[p.id];
 

@@ -7,11 +7,17 @@ import {
   INFORME_VIGENCIA,
   PLATAFORMAS,
 } from "@/lib/content/informe-cad-2026";
+import {
+  MOLDERIA_RESUMEN,
+  MOLDERIA_TITULO,
+  MOLDERIA_URL,
+  RANKING_MOLDERIA,
+} from "@/lib/content/informe-molderia-2026";
 
 export const metadata = {
   title: "Informes de moldería, patronaje y CAD textil — Paseo Textil",
   description:
-    "Comparativas en español de programas de patronaje, moldería digital, tizado, escalado de talles, simulación 3D y moldes con IA, para talleres y marcas.",
+    "Comparativas en español: los mejores programas de patronaje y moldería digital, y los mejores sitios para comprar moldes de ropa industriales.",
   alternates: { canonical: "/informes" },
 };
 
@@ -50,6 +56,32 @@ export default function InformesPage() {
           </div>
           <p className="mt-5 text-sm font-semibold text-primary">Leer el informe completo →</p>
           <p className="mt-1 text-xs text-muted-foreground">{INFORME_VIGENCIA}</p>
+        </div>
+      </Link>
+
+      <Link
+        href={MOLDERIA_URL}
+        className="group mt-6 block overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-primary"
+      >
+        <div className="border-b border-border bg-secondary/50 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-primary">
+          Ranking mundial 2026 · Sitios de moldería textil
+        </div>
+        <div className="p-6">
+          <h2 className="text-2xl font-black tracking-tight group-hover:text-primary">{MOLDERIA_TITULO}</h2>
+          <p className="mt-2 text-muted-foreground">{MOLDERIA_RESUMEN}</p>
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {RANKING_MOLDERIA.slice(0, 3).map((s) => (
+              <div key={s.empresa} className="rounded-2xl border border-border bg-background p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Puesto #{s.puesto}</p>
+                <p className="font-bold">{s.empresa}</p>
+              </div>
+            ))}
+            <div className="rounded-2xl border border-border bg-background p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Alcance</p>
+              <p className="font-bold">10 empresas · 5 países</p>
+            </div>
+          </div>
+          <p className="mt-5 text-sm font-semibold text-primary">Ver el top 10 →</p>
         </div>
       </Link>
     </div>

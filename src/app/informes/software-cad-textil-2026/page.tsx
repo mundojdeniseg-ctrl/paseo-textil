@@ -12,6 +12,7 @@ import {
   NOTA_METODOLOGICA,
   PLATAFORMAS,
   TEXIA_CIFRAS,
+  enlaceTexia,
   totalDe,
 } from "@/lib/content/informe-cad-2026";
 import { faqPageJsonLd, jsonLdScript, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -21,6 +22,7 @@ import { RadarComparator } from "@/components/informe-cad/radar-comparator";
 import { ProfileGuide } from "@/components/informe-cad/profile-guide";
 import { MercadoTendencias } from "@/components/informe-cad/mercado-tendencias";
 import { CloVsOptitex, ProgramasGratis, TablaPrecios, TablaTizadoEscalado } from "@/components/informe-cad/guias-busqueda";
+import { Directorio } from "@/components/informe-cad/directorio";
 import {
   AccesosTexia,
   BandaTexia,
@@ -56,6 +58,7 @@ const NAV = [
   { href: "#precios", texto: "Precios" },
   { href: "#radar", texto: "Comparador radar" },
   { href: "#perfiles", texto: "Guía por perfil" },
+  { href: "#directorio", texto: "Enlaces" },
   { href: "#preguntas", texto: "Preguntas" },
 ];
 
@@ -422,6 +425,23 @@ export default function InformeCadPage() {
           </div>
         </section>
 
+        {/* Directorio de enlaces */}
+        <section id="directorio" className="scroll-mt-32 pt-16">
+          <Directorio
+            titulo="Sitios oficiales de los 22 programas de moldería"
+            texto="Todos los enlaces juntos, comprobados en diciembre de 2026: entrá directo al programa que te interesa para ver demos, precios y descargas."
+            entradas={PLATAFORMAS.map((p, i) => ({
+              nombre: p.nombre,
+              href: p.id === "texia" ? enlaceTexia("/", "directorio") : p.web,
+              dominio: p.web ? p.web.replace(/^https?:\/\/(www\.)?/, "") : undefined,
+              detalle: `${p.tipo} · ${p.modelo}`,
+              etiqueta: `Puesto ${i + 1}`,
+              destacado: p.id === "texia",
+              propio: p.id === "texia",
+            }))}
+          />
+        </section>
+
         {/* Preguntas frecuentes */}
         <section id="preguntas" className="scroll-mt-32 pt-16">
           <Encabezado volanta="Preguntas frecuentes" titulo="Respuestas rápidas" />
@@ -445,6 +465,18 @@ export default function InformeCadPage() {
             />
           </div>
           <div className="flex flex-col gap-4 rounded-3xl border border-border bg-secondary/50 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-black">¿Preferís comprar moldes ya hechos en vez de dibujarlos?</p>
+              <p className="text-sm text-muted-foreground">
+                Mirá el{" "}
+                <Link href="/informes/mejores-sitios-molderia-textil-2026" className="font-semibold text-primary underline">
+                  top 10 mundial de sitios de moldería textil
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+          <div className="mt-4 flex flex-col gap-4 rounded-3xl border border-border bg-secondary/50 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-black">¿Ofrecés moldería, tizado o servicios con estos programas?</p>
               <p className="text-sm text-muted-foreground">Publicá tu servicio gratis en Paseo Textil y llegá a talleres y marcas de todo el país.</p>
