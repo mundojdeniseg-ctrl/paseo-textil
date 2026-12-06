@@ -436,9 +436,9 @@ export const FERIAS_CERCANAS: FeriaCercana[] = [
     nombre: "Moda Center Santa Cruz (Pernambuco)",
     pais: "Brasil",
     bandera: "🇧🇷",
-    cifra: "US$ 1.320 millones",
-    nota: "7.400 millones de reales informados, más de 10.000 puntos de venta y hasta 150.000 visitantes en las semanas fuertes. Lo abastecen los talleres del Polo de Confecções do Agreste.",
-    fuentes: [{ nombre: "Aragão Assessoria", url: "https://www.aragaoeassociados.com.br/blog-moda-center-feiras-de-fim-de-ano-2026" }],
+    cifra: "hasta US$ 1.320 millones",
+    nota: "Los 7.400 millones de reales (2025, Hacienda de Pernambuco) son el movimiento formal de todo el municipio de Santa Cruz do Capibaribe, no solo del Moda Center; el centro tiene más de 10.000 boxes y tiendas y casi un millón de visitantes en la temporada de junio. Lo abastecen los talleres del Polo de Confecções do Agreste.",
+    fuentes: [{ nombre: "Blog del Moda Center", url: "https://www.blogdomodacenter.com.br/2026/06/temporada-junina-movimenta-economia-e.html" }, { nombre: "Aragão Assessoria", url: "https://www.aragaoeassociados.com.br/blog-moda-center-feiras-de-fim-de-ano-2026" }],
   },
   {
     puesto: 20,
@@ -485,10 +485,10 @@ export const LA_SALADA = {
     { etiqueta: "Modalidad", valor: "mayorista y minorista" },
   ],
   hoy:
-    "En 2026 la feria estuvo casi tres semanas clausurada tras un escándalo judicial y reabrió con una condición: solo se puede cobrar con medios bancarizados (tarjeta, transferencia o billetera virtual). Eso cambia el negocio y deja viejas todas las cifras anteriores: la próxima medición seria va a ser, por primera vez, en blanco.",
+    "En junio de 2025 la feria estuvo casi tres semanas clausurada tras un escándalo judicial y reabrió con una condición: solo se puede cobrar con medios bancarizados (tarjeta, transferencia o billetera virtual). Eso cambia el negocio y deja viejas todas las cifras anteriores: la próxima medición seria va a ser, por primera vez, en blanco.",
   fuentesHoy: [
-    { nombre: "iProfesional (jul. 2026)", url: "https://www.iprofesional.com/legales/430708-la-salada-reabre-con-una-condicion-clave-solo-se-podra-cobrar-con-medios-bancarizados" },
-    { nombre: "El Economista", url: "https://eleconomista.com.ar/actualidad/la-feria-ilegal-mas-grande-latinoamerica-vuelve-abrir-cambio-tras-escandalo-n85747" },
+    { nombre: "iProfesional (jun. 2025)", url: "https://www.iprofesional.com/legales/430708-la-salada-reabre-con-una-condicion-clave-solo-se-podra-cobrar-con-medios-bancarizados" },
+    { nombre: "El Economista (jun. 2025)", url: "https://eleconomista.com.ar/actualidad/la-feria-ilegal-mas-grande-latinoamerica-vuelve-abrir-cambio-tras-escandalo-n85747" },
     { nombre: "UNSAM: la logística de los mercados alternativos (PDF)", url: "https://unsam.edu.ar/institutos/transporte/publicaciones/documento%2020%20la%20logistica%20en%20los%20mercados%20alternativos%20Arraras%202021.pdf" },
   ] as Fuente[],
 };
@@ -538,12 +538,12 @@ export const FERIAS_FAQS: { pregunta: string; respuesta: string }[] = [
   {
     pregunta: "¿Cuál es el mercado de ropa más grande de Latinoamérica?",
     respuesta:
-      "Con las cifras publicadas, el Brás de São Paulo, con la Feira da Madrugada: entre US$ 2.970 y 4.650 millones por año. Le siguen Gamarra (Lima, US$ 1.460 millones en 2025) y el Moda Center de Santa Cruz do Capibaribe (US$ 1.320 millones). La Salada podría estar arriba si fuera cierta la cifra de US$ 4.400 millones, pero esa cifra no está comprobada.",
+      "Con las cifras publicadas, el Brás de São Paulo, con la Feira da Madrugada: entre US$ 2.970 y 4.650 millones por año. Le siguen Gamarra (Lima, US$ 1.460 millones en 2025) y el Moda Center de Santa Cruz do Capibaribe (hasta US$ 1.320 millones, cifra de todo el municipio). La Salada podría estar arriba si fuera cierta la cifra de US$ 4.400 millones, pero esa cifra no está comprobada.",
   },
   {
     pregunta: "¿Cuánta plata mueve La Salada?",
     respuesta:
-      "Nadie lo sabe con exactitud. La única medición académica (CONICET, 2010-2011) dio unos US$ 624 millones por año. Un administrador habló en 2015 de US$ 4.400 millones, pero no hay una fuente que lo respalde. Desde 2026 la feria solo puede cobrar con medios bancarizados, así que las cifras viejas ya no sirven para el presente.",
+      "Nadie lo sabe con exactitud. La única medición académica (CONICET, 2010-2011) dio unos US$ 624 millones por año. Un administrador habló en 2015 de US$ 4.400 millones, pero no hay una fuente que lo respalde. Desde junio de 2025 la feria solo puede cobrar con medios bancarizados, así que las cifras viejas ya no sirven para el presente.",
   },
   {
     pregunta: "¿Cuánto vende Gamarra por año?",

@@ -392,7 +392,7 @@ export default function InformeFeriasPage() {
               ))}
             </dl>
             <div className="rounded-3xl border border-primary/40 bg-accent/40 p-5">
-              <p className="font-black">Qué cambió en 2026</p>
+              <p className="font-black">Qué cambió en junio de 2025</p>
               <p className="mt-2 text-sm leading-relaxed">{LA_SALADA.hoy}</p>
               <Fuentes fuentes={LA_SALADA.fuentesHoy} className="mt-3" />
             </div>
