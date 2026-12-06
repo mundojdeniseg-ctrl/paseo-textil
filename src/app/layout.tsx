@@ -39,6 +39,13 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
+  // Bing Webmaster: el código es de la cuenta de Denis, el mismo en todos sus
+  // sitios (PROCESO-COMPLETO.md, A3). No borrarlo.
+  // Yandex Webmaster (06/12/2026): también hay un TXT en el DNS. No borrar.
+  verification: {
+    yandex: "c751b1bdf9f9a17f",
+    other: { "msvalidate.01": "4694A35ADC0D1D2B1460E91D32E002AB" },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
