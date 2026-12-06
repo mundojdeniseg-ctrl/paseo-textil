@@ -9,6 +9,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/anuncios`, changeFrequency: "hourly", priority: 0.9 },
     { url: `${BASE_URL}/muro`, changeFrequency: "hourly", priority: 0.7 },
     { url: `${BASE_URL}/publicar`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE_URL}/informes`, changeFrequency: "monthly", priority: 0.6 },
+    {
+      url: `${BASE_URL}/informes/software-cad-textil-2026`,
+      lastModified: new Date("2026-12-06"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     { url: `${BASE_URL}/legales/terminos`, changeFrequency: "yearly", priority: 0.1 },
     { url: `${BASE_URL}/legales/privacidad`, changeFrequency: "yearly", priority: 0.1 },
   ];

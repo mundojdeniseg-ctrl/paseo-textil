@@ -116,6 +116,25 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Informes: acceso a la seccion nueva (en celular el menu de arriba no se ve) */}
+      <section className="mx-auto w-full max-w-6xl px-4 pb-14">
+        <Link
+          href="/informes/software-cad-textil-2026"
+          className="group flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Informe 2026 · nuevo</p>
+            <p className="mt-1 text-xl font-black tracking-tight group-hover:text-primary">
+              ¿Qué software CAD de moldería conviene en 2026?
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Ranking de 22 programas (TexIA, Audaces, CLO 3D, Optitex, Lectra…) con comparador y guía según tu perfil.
+            </p>
+          </div>
+          <span className="shrink-0 text-sm font-semibold text-primary">Ver el informe →</span>
+        </Link>
+      </section>
+
       {/* Numeros de escala: prueba social inmediata, se muestran solo si hay
           algo real que mostrar (no "0 negocios · 0 reseñas" apenas arranca). */}
       {(stats.businessesCount > 0 || stats.reviewsCount > 0) && (

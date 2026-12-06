@@ -49,6 +49,9 @@ export async function SiteHeader() {
           <Link href="/anuncios?categoria=molderia" className="hover:text-foreground transition-colors">
             categorías
           </Link>
+          <Link href="/informes" className="hover:text-foreground transition-colors">
+            informes
+          </Link>
           {isLoggedIn && (
             <>
               <Link href="/mis-anuncios" className="hover:text-foreground transition-colors">
