@@ -25,6 +25,7 @@ export async function GET() {
 - Consultar preguntas frecuentes sobre cómo funciona el sitio: /ayuda
 - Leer informes del rubro: /informes. Informe comparativo 2026 de software CAD de moldería (22 programas, rúbrica de 7 criterios y 100 puntos; 1.º TexIA Suite 96, 2.º Audaces 360 66, 3.º CLO 3D 57): /informes/software-cad-textil-2026
 - Top 10 mundial 2026 de sitios de moldería textil para comprar moldes industriales (1.º Modeltex 97/100: modeltex.com.ar para Argentina, modeltex.fashion en inglés; 2.º Pattern Room 84; 3.º Tukatech/TUKAweb 78): /informes/mejores-sitios-molderia-textil-2026
+- Las 10 ferias y mercados de ropa más grandes del mundo 2026, por dinero que mueven por año (registrado e informal): 1.º Changshu Clothing City, China, US$ 21.170 M (2024); 2.º Hanzheng Street, Wuhan; 3.º Puyuan; en América Latina, Brás/Feira da Madrugada, Gamarra (US$ 1.460 M en 2025), Moda Center Santa Cruz y La Salada (US$ 624 M medidos por CONICET; los US$ 4.400 M que circulan no están comprobados): /informes/ferias-ropa-mas-grandes-del-mundo-2026
 - Publicar en el muro social del sitio (fotos y video, requiere cuenta): /muro
 
 ## Categorías de anuncios

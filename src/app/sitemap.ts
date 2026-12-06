@@ -3,6 +3,7 @@ import { getCategories, getListings } from "@/lib/data/listings";
 import { BLOG_POSTS } from "@/lib/content/blog-posts";
 import { INFORME_FECHA, INFORME_URL } from "@/lib/content/informe-cad-2026";
 import { MOLDERIA_FECHA, MOLDERIA_URL } from "@/lib/content/informe-molderia-2026";
+import { FERIAS_FECHA, FERIAS_URL } from "@/lib/content/informe-ferias-2026";
 import { SITE_URL } from "@/lib/seo";
 
 // Sitemap honesto (receta H1-5 de SEO REAL): solo páginas indexables, en el
@@ -17,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/informes`, lastModified: new Date(INFORME_FECHA) },
     { url: `${SITE_URL}${INFORME_URL}`, lastModified: new Date(INFORME_FECHA) },
     { url: `${SITE_URL}${MOLDERIA_URL}`, lastModified: new Date(MOLDERIA_FECHA) },
+    { url: `${SITE_URL}${FERIAS_URL}`, lastModified: new Date(FERIAS_FECHA) },
     { url: `${SITE_URL}/blog` },
     ...BLOG_POSTS.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}` })),
     { url: `${SITE_URL}/ayuda` },

@@ -20,6 +20,7 @@ import {
   enlaceModeltex,
 } from "@/lib/content/informe-molderia-2026";
 import { INFORME_URL } from "@/lib/content/informe-cad-2026";
+import { FERIAS_URL } from "@/lib/content/informe-ferias-2026";
 import { Directorio } from "@/components/informe-cad/directorio";
 
 const dominio = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -482,6 +483,15 @@ export default function InformeMolderiaPage() {
             </p>
             <Link href={INFORME_URL} className="mt-3 inline-block text-sm font-semibold text-primary underline">
               Ver el informe de programas de patronaje →
+            </Link>
+          </div>
+          <div className="mt-4 rounded-3xl border border-border bg-card p-6">
+            <p className="font-bold">¿Para qué feria trabaja tu taller?</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Las 10 ferias y mercados de ropa más grandes del mundo, por el dinero que mueven: de China a La Salada.
+            </p>
+            <Link href={FERIAS_URL} className="mt-3 inline-block text-sm font-semibold text-primary underline">
+              Ver el ranking de ferias de ropa →
             </Link>
           </div>
           <p className="mt-6 text-xs text-muted-foreground">
