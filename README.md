@@ -2,6 +2,23 @@
 
 La plaza textil argentina online — anuncios, feria virtual y cotización sin trámites.
 
+## Publicar (Cloudflare, desde el 06/12/2026)
+
+El sitio **ya no está en Vercel**: corre en **Cloudflare Workers** (Worker `paseo-textil`, cuenta de Denis) con el adaptador OpenNext, y atiende `paseotextil.com` (redirige a `www`, 308) y `www.paseotextil.com` como dominios propios del Worker.
+
+```bash
+npm run publicar     # compila con OpenNext y publica en Cloudflare
+npm run cf:build     # solo compila (deja el Worker en .open-next/)
+npm run cf:servir    # sirve lo compilado con el motor de Cloudflare en http://localhost:8788
+```
+
+- Configuración: `wrangler.jsonc` y `open-next.config.ts`. Las variables `NEXT_PUBLIC_SUPABASE_*` se toman de `.env.local` al compilar (mismo Supabase que antes).
+- Imágenes: las optimiza Cloudflare (binding `IMAGES`).
+- Para volver a Vercel: en el DNS de Cloudflare, quitar los dominios del Worker y volver a poner `paseotextil.com A 216.198.79.1` y `www CNAME 5f0be8b502d716d1.vercel-dns-017.com` (nube gris). El correo (MX de reenvío y TXT) no se tocó.
+- El proyecto viejo sigue existiendo en Vercel, sin tráfico.
+
+> Lo de abajo es la historia del MVP (agosto de 2026): los pasos de Vercel ya no aplican.
+
 ## Estado actual (MVP en construcción, Fase 1)
 
 Funcionando de punta a punta en local, con datos de prueba (sin base de datos real todavía):
