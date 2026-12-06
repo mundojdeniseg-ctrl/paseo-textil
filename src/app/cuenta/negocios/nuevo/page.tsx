@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { BusinessForm } from "@/components/business-form";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Nuevo negocio — Paseo Textil",
 };
 

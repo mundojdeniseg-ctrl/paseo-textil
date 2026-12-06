@@ -5,6 +5,7 @@ import { getMyBusinesses } from "@/lib/data/profiles";
 import { EditListingForm } from "@/components/edit-listing-form";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Editar anuncio — Paseo Textil",
 };
 

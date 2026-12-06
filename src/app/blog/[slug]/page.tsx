@@ -1,3 +1,4 @@
+import { Migas } from "@/components/migas";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BLOG_POSTS, getBlogPost } from "@/lib/content/blog-posts";
@@ -12,8 +13,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) return { title: "Blog — Paseo Textil" };
   return {
-    title: `${post.title} — Paseo Textil`,
+    title: `${post.title} — Paseo Textil`.length > 65 ? post.title : `${post.title} — Paseo Textil`,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: { title: post.title, description: post.excerpt, type: "article" },
   };
 }
@@ -25,6 +27,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-16">
+      <Migas items={[{ nombre: "Blog", ruta: "/blog" }, { nombre: post.title, ruta: `/blog/${post.slug}` }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(articleJsonLd(post))} />
       <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground">
         ← Volver al blog

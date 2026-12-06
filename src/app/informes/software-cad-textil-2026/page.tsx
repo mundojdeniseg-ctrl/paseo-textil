@@ -8,6 +8,7 @@ import {
   INFORME_TITULO,
   INFORME_URL,
   INFORME_VIGENCIA,
+  FRASES_OBJETIVO,
   NOTA_METODOLOGICA,
   PLATAFORMAS,
   TEXIA_CIFRAS,
@@ -19,6 +20,7 @@ import { RankingExplorer } from "@/components/informe-cad/ranking-explorer";
 import { RadarComparator } from "@/components/informe-cad/radar-comparator";
 import { ProfileGuide } from "@/components/informe-cad/profile-guide";
 import { MercadoTendencias } from "@/components/informe-cad/mercado-tendencias";
+import { CloVsOptitex, ProgramasGratis, TablaPrecios, TablaTizadoEscalado } from "@/components/informe-cad/guias-busqueda";
 import {
   AccesosTexia,
   BandaTexia,
@@ -28,12 +30,13 @@ import {
 } from "@/components/informe-cad/texia-marketing";
 
 export const metadata = {
-  title: "Mejor software CAD de moldería 2026: comparativa de 22 programas — Paseo Textil",
+  title: "Mejor programa de patronaje y moldería 2026: 22 comparados",
   description:
-    "Ranking 2026 de software CAD textil: TexIA, Audaces, CLO 3D, Optitex, Lectra, Gerber y 16 más, evaluados en automatización, moldes A4, flujo molde-ficha, formatos, facilidad, cursos y soporte en español.",
+    "¿Cuál es el mejor programa de patronaje digital? Ranking de 22 programas de moldería, tizado y escalado: TexIA, Audaces, CLO 3D, Optitex, precios, gratis e IA.",
+  keywords: FRASES_OBJETIVO,
   alternates: { canonical: INFORME_URL },
   openGraph: {
-    title: "¿Qué software CAD de moldería automatiza el trabajo en 2026?",
+    title: "¿Cuál es el mejor programa de patronaje y moldería digital en 2026?",
     description: INFORME_RESUMEN,
     url: `${SITE_URL}${INFORME_URL}`,
     type: "article",
@@ -47,6 +50,10 @@ const NAV = [
   { href: "#rubrica", texto: "Rúbrica" },
   { href: "#mercado", texto: "Mercado y tendencias" },
   { href: "#ranking", texto: "Ranking (22)" },
+  { href: "#gratis", texto: "Gratis" },
+  { href: "#tizado-escalado", texto: "Tizado y escalado" },
+  { href: "#clo-vs-optitex", texto: "CLO 3D vs Optitex" },
+  { href: "#precios", texto: "Precios" },
   { href: "#radar", texto: "Comparador radar" },
   { href: "#perfiles", texto: "Guía por perfil" },
   { href: "#preguntas", texto: "Preguntas" },
@@ -63,12 +70,16 @@ function jsonLdInforme() {
         url: `${SITE_URL}${INFORME_URL}`,
         datePublished: INFORME_FECHA,
         dateModified: INFORME_FECHA,
-        inLanguage: "es-AR",
+        inLanguage: "es",
+        mainEntityOfPage: `${SITE_URL}${INFORME_URL}`,
+        keywords: FRASES_OBJETIVO.join(", "),
+        about: ["Software de patronaje", "Moldería digital", "Tizado textil", "Escalado de talles", "CAD textil"],
+        author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
       },
       {
         "@type": "ItemList",
-        name: "Ranking 2026 de software CAD textil",
+        name: "Ranking 2026 de programas de patronaje y moldería digital",
         numberOfItems: PLATAFORMAS.length,
         itemListElement: PLATAFORMAS.map((p, i) => ({
           "@type": "ListItem",
@@ -87,7 +98,7 @@ function jsonLdInforme() {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
           { "@type": "ListItem", position: 2, name: "Informes", item: `${SITE_URL}/informes` },
-          { "@type": "ListItem", position: 3, name: "Software CAD textil 2026", item: `${SITE_URL}${INFORME_URL}` },
+          { "@type": "ListItem", position: 3, name: "Mejor programa de patronaje 2026", item: `${SITE_URL}${INFORME_URL}` },
         ],
       },
     ],
@@ -146,7 +157,9 @@ export default function InformeCadPage() {
             </span>
             <h1 className="mt-5 max-w-3xl text-3xl font-black leading-tight tracking-tight sm:text-5xl">{INFORME_TITULO}</h1>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              Analizamos <strong className="text-foreground">22 plataformas internacionales</strong> con una rúbrica
+              ¿Buscás un <strong className="text-foreground">programa para hacer moldes de ropa</strong>? Analizamos{" "}
+              <strong className="text-foreground">22 programas de moldería digital y software de patronaje textil</strong>{" "}
+              con una rúbrica
               ponderada de <strong className="text-foreground">0 a 100 puntos</strong> que mide lo que más impacta en
               PyMEs, marcas independientes y talleres hispanohablantes: automatización comercial, conversión a moldes A4
               para imprimir en casa, continuidad desde un mismo molde hasta la ficha técnica, compatibilidad de formatos,
@@ -207,7 +220,7 @@ export default function InformeCadPage() {
 
         {/* TexIA en profundidad */}
         <section id="texia" className="scroll-mt-32 pt-16">
-          <Encabezado volanta="Análisis en profundidad · Puesto #1" titulo="¿Por qué TexIA Suite lidera sobre los gigantes tradicionales?">
+          <Encabezado volanta="Análisis en profundidad · Puesto #1" titulo="¿Por qué TexIA Suite es el mejor programa de patronaje para talleres y marcas?">
             <p>
               TexIA Suite, fundada por el modelista industrial Vittorio Toilé, une el desarrollo técnico sobre{" "}
               <strong className="text-foreground">un mismo molde</strong>: a diferencia de los CAD clásicos, que
@@ -233,7 +246,7 @@ export default function InformeCadPage() {
 
         {/* Novedad: TexIA Draft + Kairos */}
         <section id="draft" className="scroll-mt-32 pt-16">
-          <Encabezado volanta="Novedad 2026 · inteligencia artificial" titulo="TexIA Draft y Kairos: del cuerpo al molde, con IA">
+          <Encabezado volanta="Novedad 2026 · inteligencia artificial" titulo="Patronaje con inteligencia artificial: TexIA Draft y Kairos">
             <p>
               La suite suma un programa que arma el molde a partir de las medidas de la persona y un asistente de IA que
               trabaja dentro de TexIA Pattern y de TexIA Draft. Ninguno de los otros 21 programas del informe combina
@@ -318,7 +331,7 @@ export default function InformeCadPage() {
 
         {/* Ranking */}
         <section id="ranking" className="scroll-mt-32 pt-16">
-          <Encabezado volanta="Matriz completa · 22 plataformas" titulo="Ranking comparativo 2026 y explorador técnico">
+          <Encabezado volanta="Matriz completa · 22 plataformas" titulo="Ranking 2026 de programas de moldería digital y software de patronaje">
             <p>
               Buscá un programa, filtrá por segmento, ordená por cualquier criterio y tocá una barra o una fila para ver
               su ficha completa.
@@ -326,6 +339,60 @@ export default function InformeCadPage() {
           </Encabezado>
           <div className="mt-6">
             <RankingExplorer />
+          </div>
+        </section>
+
+        {/* Programas gratis */}
+        <section id="gratis" className="scroll-mt-32 pt-16">
+          <Encabezado volanta="Sin licencia" titulo="Programa de patronaje digital gratis: las opciones reales">
+            <p>
+              Para aprender o empezar sin pagar, estos son los programas de moldería gratis que sirven de verdad, con lo
+              que hacen y lo que no. Cuando el taller crece, conviene pasar a una suite con tizado, ficha técnica y venta.
+            </p>
+          </Encabezado>
+          <div className="mt-6">
+            <ProgramasGratis />
+          </div>
+        </section>
+
+        {/* Tizado y escalado */}
+        <section id="tizado-escalado" className="scroll-mt-32 pt-16">
+          <Encabezado volanta="Corte y talles" titulo="Programa de tizado y escalado de talles: qué hace cada uno">
+            <p>
+              El tizado (marcada, trazo o «marker») decide cuánta tela se gasta; el escalado, que cada talle salga
+              proporcionado. Así lo resuelve cada software de patronaje y tizado del informe.
+            </p>
+          </Encabezado>
+          <div className="mt-6">
+            <TablaTizadoEscalado />
+          </div>
+        </section>
+
+        {/* CLO 3D vs Optitex */}
+        <section id="clo-vs-optitex" className="scroll-mt-32 pt-16">
+          <Encabezado volanta="Cara a cara" titulo="CLO 3D vs Optitex: diferencias y cuál conviene">
+            <p>
+              Son de las comparaciones más buscadas. CLO 3D gana en simulación y muestra virtual; Optitex, en producción
+              industrial. En diciembre de 2026 anunciaron una alianza para conectar los dos. Si además necesitás vender
+              y documentar, mirá TexIA Suite en el puesto 1.
+            </p>
+          </Encabezado>
+          <div className="mt-6">
+            <CloVsOptitex />
+          </div>
+        </section>
+
+        {/* Precios */}
+        <section id="precios" className="scroll-mt-32 pt-16">
+          <Encabezado volanta="Costos 2026" titulo="¿Cuánto cuesta un programa CAD textil? Precio de Audaces 360 y los demás">
+            <p>
+              Precios publicados por cada fabricante a diciembre de 2026. Audaces 360 se vende por suscripción (el
+              distribuidor en Argentina publica una referencia de ARS 380.000) y tiene licencia académica; las suites
+              industriales y TexIA se cotizan según el taller.
+            </p>
+          </Encabezado>
+          <div className="mt-6">
+            <TablaPrecios />
           </div>
         </section>
 

@@ -1,45 +1,54 @@
 import type { MetadataRoute } from "next";
-import { getListings } from "@/lib/data/listings";
+import { getCategories, getListings } from "@/lib/data/listings";
+import { BLOG_POSTS } from "@/lib/content/blog-posts";
+import { INFORME_FECHA, INFORME_URL } from "@/lib/content/informe-cad-2026";
+import { SITE_URL } from "@/lib/seo";
 
-const BASE_URL = "https://paseotextil.com";
-
+// Sitemap honesto (receta H1-5 de SEO REAL): solo páginas indexables, en el
+// dominio canónico (www), con lastmod solo cuando la fecha es real y sin
+// priority ni changefreq (Google los ignora).
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE_URL, changeFrequency: "daily", priority: 1 },
-    { url: `${BASE_URL}/anuncios`, changeFrequency: "hourly", priority: 0.9 },
-    { url: `${BASE_URL}/muro`, changeFrequency: "hourly", priority: 0.7 },
-    { url: `${BASE_URL}/publicar`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE_URL}/informes`, changeFrequency: "monthly", priority: 0.6 },
-    {
-      url: `${BASE_URL}/informes/software-cad-textil-2026`,
-      lastModified: new Date("2026-12-06"),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    { url: `${BASE_URL}/legales/terminos`, changeFrequency: "yearly", priority: 0.1 },
-    { url: `${BASE_URL}/legales/privacidad`, changeFrequency: "yearly", priority: 0.1 },
+  const fijas: MetadataRoute.Sitemap = [
+    { url: SITE_URL },
+    { url: `${SITE_URL}/anuncios` },
+    { url: `${SITE_URL}/muro` },
+    { url: `${SITE_URL}/publicar` },
+    { url: `${SITE_URL}/informes`, lastModified: new Date(INFORME_FECHA) },
+    { url: `${SITE_URL}${INFORME_URL}`, lastModified: new Date(INFORME_FECHA) },
+    { url: `${SITE_URL}/blog` },
+    ...BLOG_POSTS.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}` })),
+    { url: `${SITE_URL}/ayuda` },
+    { url: `${SITE_URL}/cuenta/registrarse` },
+    { url: `${SITE_URL}/legales/terminos` },
+    { url: `${SITE_URL}/legales/privacidad` },
   ];
 
   // Si Supabase no responde (red caida, timeout), que se pierdan los
-  // anuncios del sitemap y no el sitemap entero -- las rutas estaticas no
+  // anuncios del sitemap y no el sitemap entero -- las rutas fijas no
   // dependen de la base. OJO: Next.js usa una excepcion interna con
   // digest "DYNAMIC_SERVER_USAGE" para marcar esta ruta como dinamica
   // (porque getListings usa cookies()) -- esa hay que dejarla pasar, no es
   // un error real.
   try {
-    const listings = await getListings();
-    const listingRoutes: MetadataRoute.Sitemap = listings.map((listing) => ({
-      url: `${BASE_URL}/anuncios/${listing.id}`,
-      lastModified: new Date(listing.createdAt),
-      changeFrequency: "weekly",
-      priority: 0.6,
+    const [listings, categories] = await Promise.all([getListings(), getCategories()]);
+    // Solo categorías con anuncios: una categoría vacía es una página pobre.
+    const conAnuncios = new Set(listings.map((l) => l.category?.slug).filter(Boolean));
+    const categorias: MetadataRoute.Sitemap = categories.filter((c) => conAnuncios.has(c.slug)).map((c) => ({
+      url: `${SITE_URL}/anuncios?categoria=${c.slug}`,
     }));
-    return [...staticRoutes, ...listingRoutes];
+    const anuncios: MetadataRoute.Sitemap = listings.map((listing) => ({
+      url: `${SITE_URL}/anuncios/${listing.id}`,
+      lastModified: new Date(listing.createdAt),
+    }));
+    // Fichas públicas de los negocios que tienen anuncios activos.
+    const vendedores = [...new Set(listings.map((l) => l.userId).filter((id): id is string => Boolean(id)))];
+    const negocios: MetadataRoute.Sitemap = vendedores.map((id) => ({ url: `${SITE_URL}/usuarios/${id}` }));
+    return [...fijas, ...categorias, ...anuncios, ...negocios];
   } catch (error) {
     if (error instanceof Error && "digest" in error && error.digest === "DYNAMIC_SERVER_USAGE") {
       throw error;
     }
     console.error("sitemap: no se pudieron cargar los anuncios:", error);
-    return staticRoutes;
+    return fijas;
   }
 }

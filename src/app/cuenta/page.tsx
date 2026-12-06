@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { getAvatarUrl } from "@/lib/format";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Mi cuenta — Paseo Textil",
 };
 

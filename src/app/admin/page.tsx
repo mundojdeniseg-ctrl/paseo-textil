@@ -4,6 +4,7 @@ import { mapBusinessProfileRow } from "@/lib/data/profiles";
 import { VerifyButtons } from "@/components/verify-buttons";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Admin — Paseo Textil",
 };
 

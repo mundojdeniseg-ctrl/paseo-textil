@@ -21,9 +21,13 @@
     "binding": "IMAGES"
   },
   "observability": { "enabled": true },
-  "workers_dev": true,
+  // Sin dirección workers.dev pública: evita una copia del sitio con otro dominio.
+  "workers_dev": false,
+  "preview_urls": false,
   "routes": [
-    { "pattern": "paseotextil.com", "custom_domain": true },
-    { "pattern": "www.paseotextil.com", "custom_domain": true }
+    // www primero: `wrangler dev` usa el primer dominio como host local, y el
+    // dominio sin www redirige a www.
+    { "pattern": "www.paseotextil.com", "custom_domain": true },
+    { "pattern": "paseotextil.com", "custom_domain": true }
   ]
 }

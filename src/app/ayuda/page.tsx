@@ -1,8 +1,10 @@
+import { Migas } from "@/components/migas";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { faqPageJsonLd, jsonLdScript } from "@/lib/seo";
 
 export const metadata = {
+  alternates: { canonical: "/ayuda" },
   title: "Centro de ayuda — Paseo Textil",
   description: "Cómo funciona Paseo Textil: publicar, verificación, reseñas, guardados y más.",
 };
@@ -106,6 +108,7 @@ const FAQS: { question: string; answer: ReactNode; answerText: string }[] = [
 export default function AyudaPage() {
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-16">
+      <Migas items={[{ nombre: "Centro de ayuda", ruta: "/ayuda" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqPageJsonLd(FAQS))} />
       <p className="text-xs font-semibold uppercase tracking-widest text-primary">Ayuda</p>
       <h1 className="mt-2 text-3xl font-black tracking-tight">Centro de ayuda</h1>

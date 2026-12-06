@@ -6,6 +6,7 @@ import { getReviewStatsMap } from "@/lib/data/reviews";
 import { BusinessProfile } from "@/lib/types/domain";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Comparar negocios — Paseo Textil",
 };
 

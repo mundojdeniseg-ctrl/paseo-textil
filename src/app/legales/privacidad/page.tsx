@@ -1,12 +1,15 @@
+import { Migas } from "@/components/migas";
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/legales/privacidad" },
   title: "Política de privacidad — Paseo Textil",
 };
 
 export default function PrivacidadPage() {
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-16">
+      <Migas items={[{ nombre: "Política de privacidad", ruta: "/legales/privacidad" }]} />
       <p className="text-xs font-semibold uppercase tracking-widest text-primary">Legales</p>
       <h1 className="mt-2 text-3xl font-black tracking-tight">Política de privacidad</h1>
       <p className="mt-2 text-sm text-muted-foreground">Última actualización: agosto de 2026.</p>

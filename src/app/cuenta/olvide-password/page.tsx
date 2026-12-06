@@ -1,6 +1,7 @@
 import { RequestPasswordResetForm } from "@/components/auth-form";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Recuperar contraseña — Paseo Textil",
 };
 

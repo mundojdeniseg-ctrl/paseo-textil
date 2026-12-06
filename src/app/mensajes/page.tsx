@@ -5,6 +5,7 @@ import { getConversations } from "@/lib/data/messages";
 import { getAvatarUrl, formatRelativeDate } from "@/lib/format";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Mensajes — Paseo Textil",
 };
 

@@ -1,3 +1,4 @@
+import { Migas } from "@/components/migas";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getPublicProfile, getSimilarBusinesses } from "@/lib/data/profiles";
@@ -22,7 +23,7 @@ import { localBusinessJsonLd, jsonLdScript } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const profile = await getPublicProfile(id);
-  if (!profile) return { title: "Perfil no encontrado — Paseo Textil" };
+  if (!profile) return { title: "Perfil no encontrado — Paseo Textil", robots: { index: false } };
 
   const business = profile.businessProfiles[0] ?? null;
   const name = business?.businessName ?? profile.displayName;
@@ -34,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: `${name} — Paseo Textil`,
     description,
+    alternates: { canonical: `/usuarios/${id}` },
     openGraph: { title: name, description, type: "profile" },
   };
 }
@@ -117,6 +119,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10">
+      <Migas items={[{ nombre: business?.businessName ?? profile.displayName, ruta: `/usuarios/${id}` }]} />
       {business && (
         <script
           type="application/ld+json"

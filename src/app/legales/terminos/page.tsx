@@ -1,12 +1,15 @@
+import { Migas } from "@/components/migas";
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/legales/terminos" },
   title: "Términos y condiciones — Paseo Textil",
 };
 
 export default function TerminosPage() {
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-16">
+      <Migas items={[{ nombre: "Términos y condiciones", ruta: "/legales/terminos" }]} />
       <p className="text-xs font-semibold uppercase tracking-widest text-primary">Legales</p>
       <h1 className="mt-2 text-3xl font-black tracking-tight">Términos y condiciones</h1>
       <p className="mt-2 text-sm text-muted-foreground">Última actualización: agosto de 2026.</p>

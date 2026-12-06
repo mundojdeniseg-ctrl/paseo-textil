@@ -3,6 +3,7 @@ import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { UpdatePasswordForm } from "@/components/auth-form";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Restablecer contraseña — Paseo Textil",
 };
 

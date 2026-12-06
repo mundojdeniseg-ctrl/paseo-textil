@@ -7,6 +7,7 @@ import { ListingStatusActions } from "@/components/listing-status-actions";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Mis anuncios — Paseo Textil",
 };
 

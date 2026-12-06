@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { getAvatarUrl } from "@/lib/format";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Mis guardados — Paseo Textil",
 };
 

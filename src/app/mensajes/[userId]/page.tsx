@@ -7,6 +7,7 @@ import { MessageForm } from "@/components/message-form";
 import { MessageThread } from "@/components/message-thread";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Mensajes — Paseo Textil",
 };
 

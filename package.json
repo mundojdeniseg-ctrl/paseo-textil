@@ -10,7 +10,8 @@
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:servir": "wrangler dev --port 8788",
-    "publicar": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "publicar": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "indexnow": "node \"../COMPARTIDO/POSICIONAMIENTO-BUSCADORES/herramientas/indexnow.mjs\" www.paseotextil.com 5185bccb22e2ee5d1e1cbf8b10e5dea6 --enviar"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

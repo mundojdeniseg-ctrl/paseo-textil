@@ -1,3 +1,4 @@
+import { Migas } from "@/components/migas";
 import Link from "next/link";
 import { ListingCard } from "@/components/listing-card";
 import { getCategories, getListings, getCategoryBySlug, ListingSort } from "@/lib/data/listings";
@@ -11,17 +12,26 @@ const FILTERS_FORM_ID = "anuncios-filtros";
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: Promise<{ categoria?: string; q?: string }>;
+  searchParams: Promise<Record<string, string | undefined>>;
 }) {
-  const { categoria, q } = await searchParams;
+  const params = await searchParams;
+  const { categoria, q } = params;
+  // Solo la lista limpia y cada categoría se indexan; búsquedas, orden y
+  // filtros quedan noindex,follow con canonical a la lista limpia (receta H1-4).
+  const conFiltros = Object.entries(params).some(([k, v]) => k !== "categoria" && v);
   const category = categoria ? await getCategoryBySlug(categoria) : null;
   const title = category
     ? `${category.name} — anuncios en Paseo Textil`
     : q
       ? `Anuncios para "${q}" — Paseo Textil`
       : "Todos los anuncios — Paseo Textil";
+  const canonical = category ? `/anuncios?categoria=${category.slug}` : "/anuncios";
+  // Una categoría sin anuncios queda noindex hasta que tenga contenido.
+  const categoriaVacia = category ? (await getListings({ categorySlug: category.slug })).length === 0 : false;
   return {
     title,
+    alternates: { canonical },
+    ...(conFiltros || (categoria && !category) || categoriaVacia ? { robots: { index: false, follow: true } } : {}),
     description: category
       ? `Anuncios de ${category.name.toLowerCase()} publicados por talleres, proveedores y fabricantes textiles en Argentina.`
       : "Catálogo de anuncios textiles: moldería, confección, telas, insumos, maquinaria y servicios en toda Argentina.",
@@ -52,6 +62,7 @@ export default async function AnunciosPage({
     getListings({ categorySlug: categoria, query: q, city: ciudad, verifiedOnly, sort, minPrice, maxPrice }),
     getCategories(),
   ]);
+  const categoriaActiva = categoria ? categories.find((c) => c.slug === categoria) : undefined;
 
   // Para el contador del boton "Filtros" y para saber si mostrar "Limpiar filtros".
   const extraFiltersCount = [ciudad, verifiedOnly, sort, minPrice != null || maxPrice != null].filter(
@@ -92,6 +103,7 @@ export default async function AnunciosPage({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10">
+      <Migas items={[{ nombre: "Anuncios", ruta: "/anuncios" }, ...(categoriaActiva ? [{ nombre: categoriaActiva.name, ruta: `/anuncios?categoria=${categoriaActiva.slug}` }] : [])]} />
       <h1 className="text-2xl font-black tracking-tight sm:text-3xl">
         {categoria
           ? categories.find((c) => c.slug === categoria)?.name ?? "Anuncios"

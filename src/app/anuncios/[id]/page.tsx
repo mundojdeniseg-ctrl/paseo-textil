@@ -1,3 +1,4 @@
+import { Migas } from "@/components/migas";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +16,7 @@ import { productJsonLd, jsonLdScript } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const listing = await getListingById(id);
-  if (!listing) return { title: "Anuncio no encontrado — Paseo Textil" };
+  if (!listing) return { title: "Anuncio no encontrado — Paseo Textil", robots: { index: false } };
 
   const location = [listing.city, listing.province].filter(Boolean).join(", ");
   const description = listing.description
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: `${listing.title} — Paseo Textil`,
     description,
+    alternates: { canonical: `/anuncios/${listing.id}` },
     openGraph: {
       title: listing.title,
       description,
@@ -61,6 +63,7 @@ export default async function ListingDetailPage({
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-10">
+      <Migas items={[{ nombre: "Anuncios", ruta: "/anuncios" }, { nombre: listing.title, ruta: `/anuncios/${listing.id}` }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(productJsonLd(listing))} />
       <Link href="/anuncios" className="text-sm text-muted-foreground hover:text-foreground">
         ← Volver a anuncios

@@ -1,3 +1,4 @@
+import { Migas } from "@/components/migas";
 import Link from "next/link";
 import {
   INFORME_RESUMEN,
@@ -8,15 +9,16 @@ import {
 } from "@/lib/content/informe-cad-2026";
 
 export const metadata = {
-  title: "Informes del rubro textil — Paseo Textil",
+  title: "Informes de moldería, patronaje y CAD textil — Paseo Textil",
   description:
-    "Informes y comparativas para talleres, marcas y modelistas: software CAD de moldería, tizado, simulación 3D y automatización.",
+    "Comparativas en español de programas de patronaje, moldería digital, tizado, escalado de talles, simulación 3D y moldes con IA, para talleres y marcas.",
   alternates: { canonical: "/informes" },
 };
 
 export default function InformesPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-16">
+      <Migas items={[{ nombre: "Informes", ruta: "/informes" }]} />
       <p className="text-xs font-semibold uppercase tracking-widest text-primary">Informes</p>
       <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Informes y comparativas del rubro textil</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">

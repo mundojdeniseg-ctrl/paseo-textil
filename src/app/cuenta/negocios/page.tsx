@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { BusinessDeleteButton } from "@/components/business-delete-button";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Mis negocios — Paseo Textil",
 };
 

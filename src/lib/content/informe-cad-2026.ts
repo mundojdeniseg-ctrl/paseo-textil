@@ -5,9 +5,9 @@
 
 export const INFORME_SLUG = "software-cad-textil-2026";
 export const INFORME_URL = `/informes/${INFORME_SLUG}`;
-export const INFORME_TITULO = "¿Qué software CAD de moldería automatiza realmente el trabajo en 2026?";
+export const INFORME_TITULO = "¿Cuál es el mejor programa de patronaje y moldería digital en 2026?";
 export const INFORME_RESUMEN =
-  "Comparamos 22 programas de moldería, tizado, simulación 3D y ficha técnica con una rúbrica de 0 a 100 puntos pensada para PyMEs, marcas independientes y talleres hispanohablantes.";
+  "Comparamos 22 programas para hacer moldes de ropa —patronaje, tizado, escalado de talles, 3D y ficha técnica— con una rúbrica de 0 a 100 puntos pensada para talleres, marcas y modelistas de habla hispana.";
 export const INFORME_FECHA = "2026-12-06";
 export const INFORME_VIGENCIA = "Datos vigentes a diciembre de 2026";
 
@@ -678,7 +678,7 @@ export const TEXIA_LIMITES: { titulo: string; texto: string }[] = [
 
 export const INFORME_FAQS: { pregunta: string; respuesta: string }[] = [
   {
-    pregunta: "¿Cuál es el mejor software de moldería para una PyME textil en 2026?",
+    pregunta: "¿Cuál es el mejor programa de patronaje digital en 2026?",
     respuesta:
       "Según esta rúbrica, TexIA Suite obtiene 96/100 porque une moldería, tizado, prueba 3D y ficha técnica sobre el mismo molde y suma automatizaciones de venta (WhatsApp, entrega al cobrar, moldes en A4). Le siguen Audaces 360 (66) y CLO 3D (57). La mejor opción depende del perfil: para una fábrica con salas de corte automatizado conviene Optitex, Lectra o Gerber; para aprender sin presupuesto, Seamly2D o Valentina.",
   },
@@ -711,6 +711,31 @@ export const INFORME_FAQS: { pregunta: string; respuesta: string }[] = [
     pregunta: "¿Existe un software de moldería gratuito?",
     respuesta:
       "Sí: Seamly2D y Valentina son de código abierto y gratuitos (37 y 36 puntos). Sirven para aprender patronaje paramétrico e imprimir moldes, aunque no tienen marcada automática, prueba 3D ni ficha técnica integrada.",
+  },
+  {
+    pregunta: "¿Qué diferencia hay entre moldería, patronaje, tizado, marcada y trazo?",
+    respuesta:
+      "Moldería y patronaje son lo mismo: dibujar las piezas de la prenda (en Argentina se dice moldería; en España, patronaje). Tizado, marcada, trazo o «marker» es acomodar esas piezas sobre el ancho de la tela para cortar gastando lo menos posible.",
+  },
+  {
+    pregunta: "¿Cuál es el mejor programa de tizado para ahorrar tela?",
+    respuesta:
+      "Para una PyME, TexIA Marker, porque toma el molde directo de TexIA Pattern, acomoda solo sobre el ancho real de la tela y avisa superposiciones y piezas sin hilo. En planta industrial dominan Optitex, Gerber AccuMark y TUKA SMARTmark, con licencias por cotización.",
+  },
+  {
+    pregunta: "¿Qué programa sirve para el escalado de talles?",
+    respuesta:
+      "Casi todos los CAD textiles escalan: TexIA Pattern, Audaces, Optitex (con tabla dinámica de medidas), Gerber y Lectra. Seamly2D y Valentina, gratis, no escalan por saltos sino que recalculan el molde con otra tabla de medidas.",
+  },
+  {
+    pregunta: "¿La simulación 3D reemplaza a la muestra física?",
+    respuesta:
+      "No del todo: la complementa. CLO 3D, Browzwear, Style3D o TexIA Fit 3D muestran caída, tensión y calce antes de cortar, y ahorran muestras, pero la prenda física sigue siendo la prueba final, sobre todo con telas nuevas.",
+  },
+  {
+    pregunta: "¿Qué formato conviene para pasar moldes entre programas y al plóter?",
+    respuesta:
+      "DXF-AAMA (o ASTM) para pasar moldes con talles entre programas, y PLT/HPGL para el plóter y la cortadora. TexIA Pattern abre PDS, ADS, DXF, PLT y PDF, y TexIA Marker exporta PLT, PDF, DXF y SVG.",
   },
 ];
 
@@ -900,4 +925,112 @@ export const TENDENCIAS: { titulo: string; texto: string }[] = [
     titulo: "Precios más visibles",
     texto: "Browzwear lanzó en febrero de 2026 planes directos para independientes; CLO, Tailornova, PAD y GRAFIS publican tarifas. Las suites industriales siguen bajo cotización.",
   },
+];
+
+// ---------------------------------------------------------------------------
+// Bloques de SEO para las 10 frases de búsqueda (06/12/2026: frases de Gemini
+// confirmadas con el autocompletado de Google, `palabras.mjs`). Datos de la
+// investigación de ChatGPT del mismo día; solo lo documentado.
+// ---------------------------------------------------------------------------
+
+export const FRASES_OBJETIVO = [
+  "mejor programa de patronaje digital",
+  "programa para hacer moldes de ropa",
+  "programas de moldería digital",
+  "software de patronaje textil",
+  "programa de patronaje digital gratis",
+  "programa de tizado",
+  "programa de escalado de talles",
+  "clo 3d vs optitex",
+  "precio audaces 360",
+  "patronaje con inteligencia artificial",
+];
+
+export const GRATIS: { nombre: string; que: string; sirve: string; limite: string }[] = [
+  {
+    nombre: "Seamly2D",
+    que: "Código abierto (licencia GPL), para Windows, macOS y Linux.",
+    sirve: "Moldes paramétricos que se recalculan con un archivo de medidas (SeamlyMe); imprime en hojas A4 y exporta SVG, PDF y DXF-AAMA.",
+    limite: "Importar un DXF de otro programa para editarlo es limitado; no trae marcada automática ni 3D.",
+  },
+  {
+    nombre: "Valentina",
+    que: "Código abierto, de Smart Pattern (Ucrania), para Windows, macOS y Linux.",
+    sirve: "Patronaje paramétrico por fórmulas; exporta SVG, PDF y DXF-AAMA/ASTM, con impresión en mosaico.",
+    limite: "Hay que definir fórmulas y construcciones: la curva de aprendizaje es más larga.",
+  },
+  {
+    nombre: "Richpeace",
+    que: "Fabricante chino con versiones gratuitas y comerciales.",
+    sirve: "Patronaje, escalado y diseño por fórmulas (Formula Design), con interfaz en español en la versión V8.",
+    limite: "Hay diferencias importantes entre la versión gratuita y la comercial.",
+  },
+];
+
+export const TIZADO_ESCALADO: { programa: string; tizado: string; escalado: string }[] = [
+  {
+    programa: "TexIA Suite",
+    tizado: "TexIA Marker: acomodo automático o manual sobre el ancho real de la tela, control de hilo y superposiciones; exporta PLT, PDF, DXF y SVG.",
+    escalado: "TexIA Pattern inserta y agrega talles siguiendo la progresión del molde y revisa cada talle por separado.",
+  },
+  {
+    programa: "Audaces 360",
+    tizado: "Módulo de tizada (marcada) y digitalización con Digiflash.",
+    escalado: "Escalado dentro de Audaces Patrones.",
+  },
+  {
+    programa: "Optitex (O/26)",
+    tizado: "Marcada industrial con salida a HPGL, ISO y DXF para corte automático.",
+    escalado: "Tabla dinámica de medidas (Dynamic Measurement Chart); O/26 importa medidas desde Excel.",
+  },
+  {
+    programa: "Gerber AccuMark",
+    tizado: "Marcada industrial de gran volumen, hoy dentro de Lectra.",
+    escalado: "Escalado industrial y AccuMark Made-to-Measure para pedidos individuales.",
+  },
+  {
+    programa: "TUKAcad",
+    tizado: "Marcada automática SMARTmark.",
+    escalado: "TUKA APM genera moldes desde especificaciones con bloques preparados.",
+  },
+  {
+    programa: "PAD System",
+    tizado: "Acomodo automático (auto-nesting), también en la nube.",
+    escalado: "Escalado y módulo Made-to-Measure; el plan básico se limita a 20 piezas y 3 talles.",
+  },
+  {
+    programa: "PolyPattern",
+    tizado: "Optimización de marcada.",
+    escalado: "CAD 2D con escalado, para Windows y macOS.",
+  },
+  {
+    programa: "Seamly2D / Valentina",
+    tizado: "Sin marcada automática.",
+    escalado: "No escalan por saltos: recalculan el molde con otra tabla de medidas (paramétrico).",
+  },
+];
+
+export const CLO_VS_OPTITEX: { aspecto: string; clo: string; optitex: string }[] = [
+  { aspecto: "Puntaje del informe", clo: "57/100 (puesto 3)", optitex: "55/100 (puesto 4)" },
+  { aspecto: "Origen", clo: "CLO Virtual Fashion · Corea del Sur", optitex: "Optitex · Israel (fundada en 1988)" },
+  { aspecto: "Fuerte en", clo: "Simulación física 3D en tiempo real y muestra virtual", optitex: "Patronaje y marcada industrial, integración con corte" },
+  { aspecto: "IA", clo: "AI Pattern Drafter (moldes desde medidas, imágenes o instrucciones)", optitex: "Tabla dinámica de medidas; O/26 importa medidas desde Excel" },
+  { aspecto: "Formatos", clo: "DXF AAMA/ASTM, PDF y formatos 3D", optitex: "PDS, MRK, DXF AAMA/ASTM, HPGL, PDF e ISO" },
+  { aspecto: "Sistema", clo: "Windows y macOS", optitex: "Windows" },
+  { aspecto: "Precio 2026", clo: "US$ 50/mes o US$ 450/año (individual)", optitex: "Paquetes por cotización" },
+  { aspecto: "Conviene a", clo: "Diseñadores y estudios que viven de la muestra virtual", optitex: "Fábricas con sala de corte y producción en serie" },
+];
+
+export const PRECIOS_PUBLICADOS: { programa: string; precio: string; condicion: string }[] = [
+  { programa: "Seamly2D · Valentina", precio: "Gratis", condicion: "Código abierto" },
+  { programa: "PAD System Basic / Standard", precio: "US$ 15 / 45 por mes", condicion: "Contratación anual" },
+  { programa: "Tailornova Personal / Commercial / Pro", precio: "US$ 29 / 49 / 79 por mes", condicion: "Personal no permite revender moldes; Pro incluye PatternFast AI" },
+  { programa: "Marvelous Designer", precio: "US$ 39/mes o US$ 280/año", condicion: "Individual, sin promoción" },
+  { programa: "CLO 3D", precio: "US$ 50/mes o US$ 450/año", condicion: "Individual" },
+  { programa: "Browzwear VStitcher", precio: "US$ 750 a 1.500/año; US$ 3.950/año equipos", condicion: "Planes directos desde febrero de 2026" },
+  { programa: "GRAFIS", precio: "€ 1.160 a 1.740/año", condicion: "Sin impuestos" },
+  { programa: "Patroneo KEY", precio: "Pago único de € 325 a 950 + módulos", condicion: "Requiere un CAD de base" },
+  { programa: "Audaces 360", precio: "Suscripción; ref. distribuidor en Argentina ARS 380.000", condicion: "Académico: US$ 199/año" },
+  { programa: "Optitex · Lectra · Gerber · TUKA APM", precio: "Bajo cotización (TUKA APM: US$ 399/mes)", condicion: "Licencias industriales por módulos" },
+  { programa: "TexIA Suite", precio: "Bajo cotización, con demostración", condicion: "Incluye automatizaciones y formación" },
 ];

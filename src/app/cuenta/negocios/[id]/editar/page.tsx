@@ -4,6 +4,7 @@ import { getBusinessById } from "@/lib/data/profiles";
 import { BusinessForm } from "@/components/business-form";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Editar negocio — Paseo Textil",
 };
 

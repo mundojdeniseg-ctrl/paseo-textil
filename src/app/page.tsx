@@ -7,6 +7,8 @@ import { getPlatformStats } from "@/lib/data/stats";
 import { getSavedIds } from "@/lib/data/favorites";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default async function HomePage() {
   const [listings, categories, stats] = await Promise.all([getListings(), getCategories(), getPlatformStats()]);
   const recent = listings.slice(0, 6);
@@ -125,10 +127,10 @@ export default async function HomePage() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">Informe 2026 · nuevo</p>
             <p className="mt-1 text-xl font-black tracking-tight group-hover:text-primary">
-              ¿Qué software CAD de moldería conviene en 2026?
+              ¿Cuál es el mejor programa de patronaje digital en 2026?
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Ranking de 22 programas (TexIA, Audaces, CLO 3D, Optitex, Lectra…) con comparador y guía según tu perfil.
+              Ranking de 22 programas para hacer moldes de ropa (TexIA, Audaces, CLO 3D, Optitex, Lectra…): tizado, escalado, precios, opciones gratis e IA.
             </p>
           </div>
           <span className="shrink-0 text-sm font-semibold text-primary">Ver el informe →</span>

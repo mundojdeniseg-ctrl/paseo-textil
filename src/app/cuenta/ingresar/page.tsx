@@ -1,6 +1,7 @@
 import { SignInForm } from "@/components/auth-form";
 
 export const metadata = {
+  alternates: { canonical: "/cuenta/ingresar" },
   title: "Ingresar — Paseo Textil",
 };
 

@@ -8,7 +8,7 @@ import { ReviewStats } from "@/lib/data/reviews";
 // entiendan y citen el contenido del sitio con precisión. No afecta nada
 // visual -- viaja en un <script type="application/ld+json"> invisible.
 
-export const SITE_URL = "https://paseotextil.com";
+export const SITE_URL = "https://www.paseotextil.com";
 export const SITE_NAME = "Paseo Textil";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
