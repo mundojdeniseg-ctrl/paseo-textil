@@ -10,6 +10,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Igual que hacía Vercel: el dominio sin www manda a www (308), para no
+  // perder lo que Google ya tiene indexado ni las direcciones de Supabase.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "paseotextil.com" }],
+        destination: "https://www.paseotextil.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   experimental: {
     serverActions: {
       // Por defecto Next.js corta en 1MB. Una foto de celular real pesa

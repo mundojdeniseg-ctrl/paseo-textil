@@ -1,0 +1,29 @@
+// Paseo Textil en Cloudflare Workers (06/12/2026, antes en Vercel).
+// Se publica con `npm run publicar`. Ver README, sección «Publicar».
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paseo-textil",
+  "account_id": "01ff5bd0fe5ecefee91502a7af70ce4d",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "paseo-textil"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "paseotextil.com", "custom_domain": true },
+    { "pattern": "www.paseotextil.com", "custom_domain": true }
+  ]
+}
