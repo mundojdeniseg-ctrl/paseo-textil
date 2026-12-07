@@ -23,7 +23,7 @@ import {
 } from "@/lib/content/informe-ferias-america-2026";
 
 export const metadata = {
-  title: "Informes del rubro textil: moldería, CAD y ferias de ropa",
+  title: "Rankings del rubro textil: moldería, máquinas y ferias",
   description:
     "Rankings en español: los mejores programas de patronaje, los mejores sitios de moldes industriales, las mejores marcas de máquinas industriales y las ferias de ropa más grandes del mundo y de América.",
   alternates: { canonical: "/informes" },
