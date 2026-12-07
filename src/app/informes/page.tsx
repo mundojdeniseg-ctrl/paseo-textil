@@ -14,6 +14,7 @@ import {
   RANKING_MOLDERIA,
 } from "@/lib/content/informe-molderia-2026";
 import { FERIAS, FERIAS_RESUMEN, FERIAS_TITULO, FERIAS_URL } from "@/lib/content/informe-ferias-2026";
+import { MARCAS, MAQUINAS_RESUMEN, MAQUINAS_TITULO, MAQUINAS_URL } from "@/lib/content/informe-maquinas-2026";
 import {
   AMERICA_RESUMEN,
   AMERICA_TITULO,
@@ -24,7 +25,7 @@ import {
 export const metadata = {
   title: "Informes del rubro textil: moldería, CAD y ferias de ropa",
   description:
-    "Comparativas en español: los mejores programas de patronaje y moldería digital, los mejores sitios para comprar moldes de ropa industriales y las ferias de ropa más grandes del mundo y de América.",
+    "Rankings en español: los mejores programas de patronaje, los mejores sitios de moldes industriales, las mejores marcas de máquinas industriales y las ferias de ropa más grandes del mundo y de América.",
   alternates: { canonical: "/informes" },
 };
 
@@ -37,6 +38,11 @@ export default function InformesPage() {
       <p className="mt-3 max-w-2xl text-muted-foreground">
         Estudios para decidir mejor: qué herramientas usar, cuánto cuestan y qué resuelven de verdad en un taller, una
         marca o un estudio de moldería.
+      </p>
+      <p className="mt-2 text-sm">
+        <Link href="/informes/como-hacemos-los-informes" className="font-semibold text-primary underline">
+          Cómo hacemos los informes: fuentes, confiabilidad y correcciones →
+        </Link>
       </p>
 
       <Link
@@ -63,6 +69,32 @@ export default function InformesPage() {
           </div>
           <p className="mt-5 text-sm font-semibold text-primary">Leer el informe completo →</p>
           <p className="mt-1 text-xs text-muted-foreground">{INFORME_VIGENCIA}</p>
+        </div>
+      </Link>
+
+      <Link
+        href={MAQUINAS_URL}
+        className="group mt-6 block overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-primary"
+      >
+        <div className="border-b border-border bg-secondary/50 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-primary">
+          Ranking mundial 2026 · Máquinas de coser industriales
+        </div>
+        <div className="p-6">
+          <h2 className="text-2xl font-black tracking-tight group-hover:text-primary">{MAQUINAS_TITULO}</h2>
+          <p className="mt-2 text-muted-foreground">{MAQUINAS_RESUMEN}</p>
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {MARCAS.slice(0, 3).map((m) => (
+              <div key={m.nombre} className="rounded-2xl border border-border bg-background p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Puesto #{m.puesto}</p>
+                <p className="font-bold">{m.nombre}</p>
+              </div>
+            ))}
+            <div className="rounded-2xl border border-border bg-background p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Alcance</p>
+              <p className="font-bold">10 marcas · 61 fuentes</p>
+            </div>
+          </div>
+          <p className="mt-5 text-sm font-semibold text-primary">Ver el top 10 de máquinas →</p>
         </div>
       </Link>
 

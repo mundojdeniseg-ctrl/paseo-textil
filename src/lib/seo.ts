@@ -18,8 +18,19 @@ export function organizationJsonLd(): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE_URL}/#organizacion`,
     name: SITE_NAME,
     url: SITE_URL,
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
+    knowsLanguage: "es",
+    knowsAbout: [
+      "industria textil",
+      "moldería y patronaje",
+      "confección de ropa",
+      "ferias y mercados mayoristas de ropa",
+      "software CAD textil",
+      "tendencias de moda y telas",
+    ],
     description:
       "Plaza textil argentina online: catálogo de anuncios, directorio de negocios y red social para talleres, proveedores y fabricantes del rubro textil.",
     areaServed: { "@type": "Country", name: "Argentina" },

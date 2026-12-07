@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Migas } from "@/components/migas";
+import { RespuestaCorta } from "@/components/respuesta-corta";
 import { faqPageJsonLd, jsonLdScript, SITE_NAME, SITE_URL } from "@/lib/seo";
 import {
   CIFRAS_PORTADA,
@@ -214,6 +215,12 @@ export default function InformeFeriasPage() {
             </div>
           </div>
         </section>
+
+        <RespuestaCorta
+          pregunta="¿Cuál es la feria de ropa más grande del mundo?"
+          respuesta="Por el dinero que mueve, Changshu Clothing City, en China: unos US$ 21.170 millones por año solo en venta presencial (dato oficial de 2024). La siguen Hanzheng Street (Wuhan) y Puyuan (Tongxiang), también en China. Fuera de China, las más grandes son Gandhi Nagar (India), Dongdaemun (Corea del Sur) y Merter (Turquía)."
+          fecha={FERIAS_FECHA}
+        />
 
         {/* Ranking */}
         <section id="ranking" className="scroll-mt-32 pt-16">

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { RespuestaCorta } from "@/components/respuesta-corta";
 import {
   CRITERIOS,
   INFORME_FAQS,
@@ -224,6 +225,12 @@ export default function InformeCadPage() {
             texto="Moldería, tizado, prueba 3D, ficha técnica y ventas automáticas sobre un mismo molde, en español."
           />
         </div>
+
+        <RespuestaCorta
+          pregunta="¿Cuál es el mejor programa de patronaje y moldería digital en 2026?"
+          respuesta="Comparamos 22 programas con 7 criterios y 100 puntos. El primero es TexIA Suite (96), que une moldería, marcada, prueba en 3D y ficha técnica sobre el mismo molde; le siguen Audaces 360 (66) y CLO 3D (57). Para empezar gratis están Seamly2D y Valentina, de código abierto."
+          fecha={INFORME_FECHA}
+        />
 
         {/* TexIA en profundidad */}
         <section id="texia" className="scroll-mt-32 pt-16">

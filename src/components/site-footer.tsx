@@ -24,6 +24,12 @@ export function SiteFooter() {
           <Link href="/informes" className="hover:text-foreground transition-colors">
             Informes
           </Link>
+          <Link href="/tendencias" className="hover:text-foreground transition-colors">
+            Tendencias
+          </Link>
+          <Link href="/informes/como-hacemos-los-informes" className="hover:text-foreground transition-colors">
+            Cómo hacemos los informes
+          </Link>
           <Link href="/ayuda" className="hover:text-foreground transition-colors">
             Centro de ayuda
           </Link>

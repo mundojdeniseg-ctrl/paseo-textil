@@ -34,10 +34,17 @@ export const metadata: Metadata = {
     locale: "es_AR",
     type: "website",
   },
+  // Sin título ni descripción acá: si estuvieran, TODAS las páginas mostrarían en X/Twitter
+  // los de la portada. X toma og:title y og:description de cada página. La imagen la ponen
+  // los archivos opengraph-image.png / twitter-image.png de cada ruta
+  // (scripts/imagenes-compartir.py).
   twitter: {
-    card: "summary",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    card: "summary_large_image",
+  },
+  // Vista previa grande de imágenes y fragmentos sin recortar (Google Discover y respuestas de IA).
+  // Sin index/follow a propósito: así no choca con el noindex de la 404 ni con el de las páginas privadas.
+  robots: {
+    googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   // Bing Webmaster: el código es de la cuenta de Denis, el mismo en todos sus
   // sitios (PROCESO-COMPLETO.md, A3). No borrarlo.

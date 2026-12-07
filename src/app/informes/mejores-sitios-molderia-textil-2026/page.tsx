@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Migas } from "@/components/migas";
+import { RespuestaCorta } from "@/components/respuesta-corta";
 import { faqPageJsonLd, jsonLdScript, SITE_NAME, SITE_URL } from "@/lib/seo";
 import {
   CIFRAS_MODELTEX,
@@ -184,6 +185,12 @@ export default function InformeMolderiaPage() {
             <p className="mt-2 text-xs text-muted-foreground">Modeltex, puesto 1, en números (datos publicados en modeltex.com.ar).</p>
           </div>
         </section>
+
+        <RespuestaCorta
+          pregunta="¿Cuál es el mejor sitio para comprar moldes de ropa industriales?"
+          respuesta="En nuestro top 10 mundial de 2026, el primero es Modeltex (97 de 100): modeltex.com.ar en español y modeltex.fashion en inglés, con moldes industriales y curva de talles completa. Le siguen Pattern Room (84) y Tukatech con TUKAweb (78)."
+          fecha={MOLDERIA_FECHA}
+        />
 
         {/* Ranking */}
         <section id="ranking" className="scroll-mt-32 pt-16">

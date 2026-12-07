@@ -5,6 +5,8 @@ import { INFORME_FECHA, INFORME_URL } from "@/lib/content/informe-cad-2026";
 import { MOLDERIA_FECHA, MOLDERIA_URL } from "@/lib/content/informe-molderia-2026";
 import { FERIAS_FECHA, FERIAS_URL } from "@/lib/content/informe-ferias-2026";
 import { AMERICA_FECHA, AMERICA_URL } from "@/lib/content/informe-ferias-america-2026";
+import { MAQUINAS_FECHA, MAQUINAS_URL } from "@/lib/content/informe-maquinas-2026";
+import { T2027_FECHA, T2027_URL, TENDENCIAS_URL } from "@/lib/content/tendencias-2027";
 import { SITE_URL } from "@/lib/seo";
 
 // Sitemap honesto (receta H1-5 de SEO REAL): solo páginas indexables, en el
@@ -21,6 +23,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}${MOLDERIA_URL}`, lastModified: new Date(MOLDERIA_FECHA) },
     { url: `${SITE_URL}${FERIAS_URL}`, lastModified: new Date(FERIAS_FECHA) },
     { url: `${SITE_URL}${AMERICA_URL}`, lastModified: new Date(AMERICA_FECHA) },
+    { url: `${SITE_URL}${MAQUINAS_URL}`, lastModified: new Date(MAQUINAS_FECHA) },
+    { url: `${SITE_URL}/informes/como-hacemos-los-informes`, lastModified: new Date("2026-12-07") },
+    { url: `${SITE_URL}${TENDENCIAS_URL}`, lastModified: new Date(T2027_FECHA) },
+    { url: `${SITE_URL}${T2027_URL}`, lastModified: new Date(T2027_FECHA) },
     { url: `${SITE_URL}/blog` },
     ...BLOG_POSTS.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}` })),
     { url: `${SITE_URL}/ayuda` },

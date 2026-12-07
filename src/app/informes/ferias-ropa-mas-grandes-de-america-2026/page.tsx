@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Migas } from "@/components/migas";
+import { RespuestaCorta } from "@/components/respuesta-corta";
 import { faqPageJsonLd, jsonLdScript, SITE_NAME, SITE_URL } from "@/lib/seo";
 import {
   AMERICA_FAQS,
@@ -224,6 +225,12 @@ export default function InformeFeriasAmericaPage() {
             </div>
           </div>
         </section>
+
+        <RespuestaCorta
+          pregunta="¿Cuál es el mercado de ropa más grande de América y de Latinoamérica?"
+          respuesta="Por dinero total, la Zona Libre de Colón (Panamá): US$ 10.941 millones reexportados en 2025, aunque vende de todo, no solo ropa. Contando solo ropa cosida en la zona, encabezan el polo de confección de Pernambuco (US$ 2.893 millones en 2024) y la Região da 44 de Goiânia (US$ 2.503 a 2.682 millones), los dos en Brasil. En los países de habla hispana, el más grande con dato oficial es Gamarra, en Lima: US$ 1.457 millones en 2025."
+          fecha={AMERICA_FECHA}
+        />
 
         {/* Ranking */}
         <section id="ranking" className="scroll-mt-32 pt-16">
