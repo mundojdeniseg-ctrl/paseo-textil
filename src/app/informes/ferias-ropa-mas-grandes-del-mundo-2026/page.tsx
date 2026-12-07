@@ -22,6 +22,7 @@ import {
 } from "@/lib/content/informe-ferias-2026";
 import { INFORME_URL } from "@/lib/content/informe-cad-2026";
 import { MOLDERIA_URL } from "@/lib/content/informe-molderia-2026";
+import { AMERICA_URL } from "@/lib/content/informe-ferias-america-2026";
 
 export const metadata = {
   title: "Ferias de ropa más grandes del mundo 2026: top 10 por dinero",
@@ -340,7 +341,7 @@ export default function InformeFeriasPage() {
           <Encabezado
             volanta="Del 11 al 20"
             titulo="Las que quedaron cerca, con el Brás, Gamarra y La Salada"
-            texto="Acá aparecen los mercados de ropa más grandes de América Latina. Las cifras son más viejas o menos firmes, así que el orden es orientativo."
+            texto="Acá aparecen los mercados de ropa más grandes de América Latina. Las cifras son más viejas o menos firmes, así que el orden es orientativo. América tiene su propio ranking, enlazado al final."
           />
           <div className="mt-6 grid gap-3 md:grid-cols-2">
             {FERIAS_CERCANAS.map((f) => (
@@ -532,7 +533,16 @@ export default function InformeFeriasPage() {
 
         {/* Cierre */}
         <section className="pt-16">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-3xl border border-primary/50 bg-accent/40 p-6">
+              <p className="font-bold">¿Y en América?</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Las 10 ferias de ropa más grandes de América, con un ranking aparte solo de ropa.
+              </p>
+              <Link href={AMERICA_URL} className="mt-3 inline-block text-sm font-semibold text-primary underline">
+                Ver el ranking de América →
+              </Link>
+            </div>
             <div className="rounded-3xl border border-border bg-card p-6">
               <p className="font-bold">¿Dónde comprar moldes de ropa industriales?</p>
               <p className="mt-1 text-sm text-muted-foreground">Top 10 mundial de sitios de moldería textil 2026.</p>

@@ -14,11 +14,17 @@ import {
   RANKING_MOLDERIA,
 } from "@/lib/content/informe-molderia-2026";
 import { FERIAS, FERIAS_RESUMEN, FERIAS_TITULO, FERIAS_URL } from "@/lib/content/informe-ferias-2026";
+import {
+  AMERICA_RESUMEN,
+  AMERICA_TITULO,
+  AMERICA_URL,
+  FERIAS_AMERICA,
+} from "@/lib/content/informe-ferias-america-2026";
 
 export const metadata = {
   title: "Informes del rubro textil: moldería, CAD y ferias de ropa",
   description:
-    "Comparativas en español: los mejores programas de patronaje y moldería digital, los mejores sitios para comprar moldes de ropa industriales y las ferias de ropa más grandes del mundo.",
+    "Comparativas en español: los mejores programas de patronaje y moldería digital, los mejores sitios para comprar moldes de ropa industriales y las ferias de ropa más grandes del mundo y de América.",
   alternates: { canonical: "/informes" },
 };
 
@@ -109,6 +115,32 @@ export default function InformesPage() {
             </div>
           </div>
           <p className="mt-5 text-sm font-semibold text-primary">Ver las ferias más grandes →</p>
+        </div>
+      </Link>
+
+      <Link
+        href={AMERICA_URL}
+        className="group mt-6 block overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-primary"
+      >
+        <div className="border-b border-border bg-secondary/50 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-primary">
+          Ranking de América 2026 · Ferias y mercados de ropa
+        </div>
+        <div className="p-6">
+          <h2 className="text-2xl font-black tracking-tight group-hover:text-primary">{AMERICA_TITULO}</h2>
+          <p className="mt-2 text-muted-foreground">{AMERICA_RESUMEN}</p>
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {FERIAS_AMERICA.slice(0, 3).map((f) => (
+              <div key={f.nombre} className="rounded-2xl border border-border bg-background p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Puesto #{f.puesto}</p>
+                <p className="font-bold">{f.nombre}</p>
+              </div>
+            ))}
+            <div className="rounded-2xl border border-border bg-background p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Alcance</p>
+              <p className="font-bold">20 mercados · 38 fuentes</p>
+            </div>
+          </div>
+          <p className="mt-5 text-sm font-semibold text-primary">Ver las ferias de América →</p>
         </div>
       </Link>
     </div>
